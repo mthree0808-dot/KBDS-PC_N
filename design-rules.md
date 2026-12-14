@@ -206,7 +206,7 @@ Title / InputField Box                  V / Fill W·Hug H
 ├─ InputField
 ├─ InputField
 └─ InputField
-그룹 명칭 예시:Text GroupTextList Group (기본 gap: 4px / spacing/xs)InputField GroupDataList Group (기본 gap: 12px)Card Group (기본 gap: 12px)Data Block Group (기본 gap: 12px)Text Box Group (기본 gap: 12px)Accordion GroupRadio GroupCheckbox Group12.5 단일 항목의 래퍼입력 폼의 박스 래퍼는 단일 항목이어도 3.0.4에 따라 InputField Box로 명명합니다. 그 밖에 단일 항목을 배치 목적으로 감싸는 경우 Group을 붙이지 않고 해당 컴포넌트 명칭을 그대로 사용합니다.PlaintextInputField (Auto Layout 래퍼)
+그룹 명칭 예시:Text GroupTextList Group (기본 gap: 4px / spacing/xs)InputField GroupDataList Group (기본 gap: 12px)Card Group (기본 gap: 12px)Data Block Group (기본 gap: 12px)Text Box Group (기본 gap: 12px)Accordion GroupRadio GroupCheckbox Group12.5 단일 항목의 래퍼입력 폼의 박스 래퍼는 단일 항목이어도 3.0.4에 따라 InputField Box로 명명합니다. 그 밖에 단일 항목을 배치 목적으로 감싸는 경우 Group을 붙이지 않고 해당 컴포넌트 명칭을 그대로 사용합니다.PlaintextInputField Box (입력 폼 박스 Auto Layout 래퍼)
 └─ InputField (컴포넌트 인스턴스)
 12.6 서로 다른 두 요소의 결합 ([요소 1] / [요소 2])실제 구성 요소의 대표 명칭을 /로 연결합니다. 세부 유형(Title / Page, Title / Section)은 대표 명칭인 Title로 정리하며, Group이나 Button Area와 같은 역할 명칭은 보존합니다.자식 구성부모 레이어 이름Title / Page + InputFieldTitle / InputFieldTitle / Section + InputField GroupTitle / InputField GroupTitle / Section + List GroupTitle / List GroupTitle / Element + TextTitle / TextInputField Group + Button AreaInputField Group / Button AreaCard Group + Button AreaCard Group / Button AreaText + TextList GroupText / TextList Group12.7 여러 종류의 콘텐츠 결합 ([첫 요소] / Contents)서로 다른 3개 이상의 덩어리 또는 제목과 복합 본문을 묶을 때는 [첫 요소의 대표 명칭] / Contents로 명명합니다.PlaintextTitle / Contents
 ├─ Title / Page
@@ -2255,15 +2255,15 @@ Title / InputField Box                  V gap20 / Fill W·Hug H / padding0
 │     ├─ 제목                           Item / Label / headline
 │     └─ 설명                           Item / Label / description-16
 └─ InputField Box                       사용자 정의 FRAME / padding32 / Fill W·Hug H
-      └─ InputField Group               V gap12 / Hug W·Hug H
-         └─ InputField / BoxButton Group  H gap8 / MIN·MAX(아래 정렬)
-            ├─ InputField               400 fixed / 높이40
-            │  └─ Item / Input          amount
-            │     └─ Item / FilledStyle  basic-unittext
-            │        ├─ 입력값 / placeholder
-            │        └─ unittext        개월
-            └─ BoxButton Group          H gap4 / Hug W·Hug H
-               └─ BoxButton × N         secondary/small / 높이40
+   └─ InputField Group               V gap12 / Hug W·Hug H
+      └─ InputField / BoxButton Group  H gap8 / MIN·MAX(아래 정렬)
+         ├─ InputField               400 fixed / 높이40
+         │  └─ Item / Input          amount
+         │     └─ Item / FilledStyle  basic-unittext
+         │        ├─ 입력값 / placeholder
+         │        └─ unittext        개월
+         └─ BoxButton Group          H gap4 / Hug W·Hug H
+            └─ BoxButton × N         secondary/small / 높이40
 ```
 
 - Title / Headline은 Box 안에 중복하지 않고 Box의 앞 형제로 둔다. **제목·설명 전체와 InputField Box 사이 gap20**을 적용한다.
