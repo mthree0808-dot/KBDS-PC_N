@@ -141,26 +141,58 @@ Breadcrumbs는 아래의 **화면 전체 폭 배경 영역 → 중앙 고정 폭
 
 ### 3.0.4 입력 폼의 공통 래퍼: InputField Box (2026-12-14 사용자 확정)
 
-- **앞으로 입력 폼을 박스로 감쌀 때는 `InputField Box`로 구성하고, 레이어 이름도 대소문자까지 동일하게 사용한다.** 단일 입력과 복수 입력 모두에 적용한다. 이 규칙은 P10의 단일 래퍼 이름과 P25의 입력 폼을 Card / Surface로 감싸라는 이전 지침보다 우선한다.
-- `InputField Box`는 입력 폼을 담는 사용자 정의 Auto Layout FRAME이다. 실제 `InputField` 컴포넌트 인스턴스와 내부 Title·Input·Footer·Affix 구조, 서체·토큰 바인딩은 유지하며 Detach하지 않는다.
-- 기본 구조는 아래와 같다. 제목은 박스 앞 형제로 두며, 반복 입력은 `InputField Group`으로 묶는다. 단일 입력은 불필요한 Group 없이 Box 바로 아래 배치할 수 있다.
+- **입력 폼을 박스로 감쌀 때는 `InputField Box`로 구성하고, 레이어 이름도 대소문자까지 동일하게 사용한다.** 단일 입력과 복수 입력 모두에 적용한다. 이 절은 P10의 단일 래퍼 이름, P25의 이전 Card / Surface 지침 및 InputField Box 내부 항목의 과거 폭400·행폭570/580/679 실측보다 우선한다.
+- `InputField Box`는 사용자 정의 Auto Layout FRAME이다. 실제 InputField·SegmentedControl·BoxButton 인스턴스와 내부 Title·Input·Footer·Affix, 서체·토큰 바인딩은 유지하며 Detach하지 않는다.
+- 섹션 제목은 Box 앞 형제로 둔다. **개별 입력의 제목은 해당 입력 컴포넌트 자체의 Title을 사용한다.** 섹션 제목과 입력 제목을 혼동하지 않는다.
+
+#### 원본 제목 매핑과 컴포넌트 프로퍼티
+
+- **Table을 InputField Box로 바꿀 때 Table / Header의 항목명을 대응하는 입력·선택 컴포넌트의 Title에 일대일로 매핑한다.** 이름·이메일주소·휴대폰번호·칭찬직원·제목·내용·파일첨부(선택) 등 원문과 항목 순서를 그대로 보존한다. 같은 제목의 중복 여부만으로 항목을 합치지 않는다.
+- Figma 우측 프로퍼티에 해당하는 `hasTitle` BOOLEAN을 true로 설정한다. 확인된 InputField 속성은 `hasTitle#9060:7`, SegmentedControl 속성은 `hasTitle#853:0`이며 다른 원형·variant에서는 실제 노출 속성을 확인해 사용한다.
+- **hasTitle=true만 설정하고 기본 제목을 남기는 작업은 완료로 보지 않는다.** 내부 `Title / Element`의 실제 제목 문구가 원본 항목명인지 확인한다. TEXT 프로퍼티가 있으면 그 프로퍼티로 설정하고, 없으면 폰트를 로드한 뒤 기존 Title 텍스트만 변경한다. Title을 별도의 `Item / Slot`·`Item / Label`·Text로 바깥에 새로 만들지 않는다.
+- 입력값·placeholder·설명·Footer·체크박스·세그먼트 선택·disabled/entered/error 등 기존 상태를 보존한다. 컴포넌트 Reset, 기본 인스턴스 교체, variant 초기화로 콘텐츠나 상태를 잃지 않는다. `(선택)`도 원문대로 매핑하고 optional·tooltip 기본값으로 원문에 없던 표시를 추가하지 않는다.
+- 휴대폰번호처럼 SegmentedControl과 InputField를 결합한 항목은 제목을 담당하는 컴포넌트의 native Title에 매핑한다. 현재 조합은 SegmentedControl의 Title에 휴대폰번호를 표시하고 하위 연락처 InputField에는 같은 제목을 중복하지 않는다.
+- 이전 Table / Header에서 가져온 별도 제목 Item과 그 배치 전용 래퍼는 매핑 검증 후 제거한다. 원본과 변경 후의 제목·값·안내·선택 상태를 항목별로 대조한다.
+
+#### 구조·표면·간격
 
 ```text
-Title / InputField Box                  V / Fill W·Hug H
-├─ Title / Headline                     실제 인스턴스 / 기획에 맞는 제목
-└─ InputField Box                       사용자 정의 FRAME / V / Fill W·Hug H
+Title / InputField Box                  V / Fill W·Hug H / gap20
+├─ Title / Headline                     실제 인스턴스 / 섹션 제목
+└─ InputField Box                       FRAME / V / Fill W·Hug H
    └─ InputField Group                  V / Fill W·Hug H / padding0 / gap16
-      ├─ InputField                     실제 인스턴스
-      ├─ InputField / Contents          입력과 관련 안내·버튼의 조합
-      └─ InputField                     실제 인스턴스
+      ├─ InputField                     Fixed W500·Hug H / hasTitle=true
+      │  ├─ Title / Element             컴포넌트 내부 / 원본 항목명
+      │  └─ Item / Input                실제 입력·선택 구성 유지
+      ├─ SegmentedControl / InputField  Fixed W500·Hug H
+      │  ├─ SegmentedControl            자체 Title 사용
+      │  └─ InputField                  원본 입력·Footer 유지
+      └─ InputField / BoxButton         전체 Fixed W500·Hug H
+         ├─ InputField                  Fill W·Hug H / 자체 Title·Footer
+         └─ Button Area                 Hug W·Hug H
+            └─ BoxButton               실제 인스턴스 / Hug W
 ```
 
-- **기본 Box 스펙:** V Auto Layout, Fill W·Hug H, padding 사방32, gap0, radius12, fills=[], 안쪽 테두리1. padding·radius·테두리 색상은 검증된 KBDS 변수 바인딩을 재사용한다. 테두리 포함 레이아웃을 유지하고 테두리 두께를 padding에 중복 가산하지 않는다.
-- **복수 입력 간격:** InputField Group의 기본 gap16이며 필드 내부 Title↔입력 gap8과 구별한다. 입력·안내·버튼 조합 내부의 P13/P25 고유 gap과 정렬은 유지한다.
-- **제목↔Box 간격:** 기본20을 유지한다. 참조 화면의 실측20도 동일하다. 입력폭400·500과 Box 전체폭892는 해당 콘텐츠의 관찰값이며 전역 고정 폭으로 사용하지 않는다. 메인 콘텐츠의 Fill 정책과 기획별 입력 규격을 따른다.
-- P10의 muted 단일 선택 박스처럼 표면·padding에 명시적 별도 규격이 있는 패턴은 해당 스펙을 유지하되 래퍼 명칭은 `InputField Box`로 통일한다. 기존 화면의 과거 실측 기록은 신규 기본 스펙보다 우선하지 않는다.
-- 이 규칙은 **입력 폼의 박스 래퍼**에 적용한다. 조회용 Card / Surface, Data Block·Text Box나 명시적으로 기획된 Table 셀 구조까지 일괄 변경하지 않는다. 입력 폼을 감싸는 박스와 Table 적용 여부를 혼동하지 않는다.
-- 신규 제작 검수 시 Box 이름·Auto Layout·padding·Fill/Hug, 실제 InputField 연결·서체·토큰, 잘림·겹침을 한 번 확인한다. 참조 화면 URL은 기록하지 않는다.
+- **기본 Box:** V Auto Layout, Fill W·Hug H, padding 사방32, gap0, radius12, fills=[], 안쪽 테두리1. 검증된 KBDS 변수 바인딩과 테두리 포함 레이아웃을 유지하며 테두리를 padding에 중복 가산하지 않는다.
+- **InputField Group:** 기본 gap16. 필드 내부 Title↔입력 gap8과 구별한다. 입력·안내·버튼 조합 내부의 고유 gap·정렬은 유지한다.
+- **섹션 제목↔Box:** gap20. Box 전체폭은 메인 콘텐츠의 Fill 규칙을 따른다. 참조 실측892를 전역 고정 폭으로 사용하지 않는다.
+- P10의 muted 단일 선택 박스 등 명시적 표면·padding 예외는 유지하되 래퍼 이름은 InputField Box로 통일하고 항목 폭은 아래 기준을 적용한다.
+
+#### 항목 폭500: 단독 입력과 버튼 결합 입력의 구분
+
+- **InputField Box 내부의 단독 InputField·선택 항목은 Width500 고정, Height Hug로 설정한다.** 입력 컨트롤 내부의 하위 필드는 원형의 Fill/Hug·고정 정책을 유지하며 이메일의 로컬/도메인 같은 내부 조각을 각각500으로 만들지 않는다.
+- **InputField / BoxButton 등 입력과 외부 버튼이 한 행인 경우에는 버튼·gap을 포함한 조합 전체 폭을500으로 고정한다.** 내부 InputField는 Fill, 버튼 또는 Button Area는 Hug로 설정한다. 입력칸 자체를500으로 고정한 뒤 버튼을 더해 전체가587 등으로 늘어나게 만들지 않는다.
+- 파일첨부 확인값은 **전체500 = 입력413 Fill + gap8 + 버튼79 Hug**다. 413·79는 현재 버튼 문구의 계산 결과이므로 입력폭413이나 버튼폭79를 전역 고정하지 않는다. 버튼 문구가 달라지면 입력이 남은 폭을 채운다.
+- 파일첨부처럼 InputField 자체 Title·Footer가 함께 있는 경우에도 이 컴포넌트 구조를 유지한다. Button Area를 통해 버튼과 **실제 입력 컨트롤의 상단**을 맞춘다. 현재 Title20 + gap8이므로 Button Area의 위 여백은28이고 버튼 높이는40이다. Title·Footer를 포함한 InputField 전체 높이93에 맞춰 버튼을 가운데 또는 맨 아래로 보내지 않는다. 위 여백은 현재 실제 Title 높이와 gap에서 계산한다.
+- 복수 외부 버튼도 버튼 그룹 Hug와 해당 그룹 내부 gap을 유지하면서 **입력+행 gap+버튼 그룹 전체500**을 적용한다. Box·Group의 Fill 폭과 실제 항목의500 기준을 구별한다.
+- 이 폭 규칙은 InputField Box 안의 항목에 적용한다. 명시적으로 기획된 Table 셀·Popup 내부 입력·다른 조회 카드의 규격에 일괄 적용하지 않는다.
+
+#### 완료 검수
+
+- 사용자가 지정한 실제 Box 노드 안에서 원본 제목과 native Title의 일대일 매핑, hasTitle 값·제목 노출, 기본 제목 잔존 여부, 별도 제목 Item 제거를 확인한다.
+- 제목·입력값·placeholder·안내·Footer·체크/선택·disabled 등 콘텐츠와 상태를 변경 전후로 대조한다. hasTitle=true 확인만으로 원문 보존을 통과시키지 않는다.
+- 단독 항목500 fixed, 버튼 결합 행 전체500 fixed·입력 Fill·버튼 Hug를 **저장 후 실제 폭과 sizing**으로 확인한다. 변경 호출의 즉시 반환값만 보고 완료로 판단하지 않는다.
+- Box 이름·Auto Layout·padding·서체·토큰과 화면의 잘림·겹침·버튼 정렬을 한 번 검수하고, 문제가 없으면 반복하지 않는다. 참조 화면 URL과 파일 종속 node ID는 이 MD에 추가하지 않는다.
 
 ### 3.1 화면의 기본 3단 구조
 일반 화면은 최상위에서 다음 3개 기본 영역 프레임으로 분할합니다. (Popup 컴포넌트 내부 영역명은 대소문자를 구분하여 `Header`, `Body`, `Footer` 사용)
@@ -1102,6 +1134,8 @@ Tab / Contents                         V / gap 20 / Fill W·Hug H
 
 ### P10. 목적에 맞게 감싼 단일 InputField의 명명과 배치
 
+- **최신 적용:** InputField Box 내부의 제목 매핑·hasTitle·항목500 기준은 3.0.4를 따른다. 아래 폭400은 과거 실측이다.
+
 - 원본 래퍼 `InputField box` / `88:25528` 안에 실제 `InputField` 인스턴스 `88:25529` 하나가 들어 있다.
 - **신규 생성 시 입력 폼의 박스 래퍼는 `InputField Box`로 명명한다 (3.0.4 우선).** 단일 항목이어도 동일하며 `InputField Group`으로 부르지 않는다. 아래 표면·배치 값은 이 muted 단일 선택 패턴의 별도 규격이다.
 
@@ -1309,6 +1343,8 @@ Accordion                            variant=boxData
 - 원본 Container 높이 314/284/207과 전체 1012는 현재 내용의 관찰값이다. 실제 서체·데이터·줄바꿈·펼침 상태에 맞게 Hug로 재계산한다.
 
 ### P13. 제목이 표시된 InputField 열거와 SegmentedControl / Contents
+
+- **InputField Box 내부에서는 3.0.4를 우선한다.** 단독 입력500 fixed, 입력+버튼 행 전체500 fixed·입력 Fill·버튼 Hug이며 아래400/570/580은 과거 실측이다. 제목은 hasTitle로 노출하고 원본 항목명을 native Title에 매핑한다.
 
 #### 제목 노출 InputField Group
 
@@ -2239,6 +2275,8 @@ Table / Cell
 
 ### P25. 명확한 행 라벨이 없는 입력: 제목·설명 + InputField Box
 
+- **제목·폭의 최신 기준은 3.0.4다.** 실제 입력별 제목이 있으면 hasTitle을 노출해 그 문구를 매핑한다. 이 패턴처럼 입력별 제목이 없는 경우에는 라벨을 발명하지 않는다.
+
 #### 적용 조건과 판단
 
 - 데이터 조회·입력은 기본적으로 Table을 사용한다. 다만 **입력별 라벨·항목명이 기획에 명확하게 제시되지 않아 라벨/값 2열을 구성하기 어려운 입력 묶음**은 이 패턴으로 구성한다.
@@ -2256,8 +2294,8 @@ Title / InputField Box                  V gap20 / Fill W·Hug H / padding0
 │     └─ 설명                           Item / Label / description-16
 └─ InputField Box                       사용자 정의 FRAME / padding32 / Fill W·Hug H
    └─ InputField Group               V gap12 / Hug W·Hug H
-      └─ InputField / BoxButton Group  H gap8 / MIN·MAX(아래 정렬)
-         ├─ InputField               400 fixed / 높이40
+      └─ InputField / BoxButton Group  H gap8 / Fixed W500 / MIN·MAX(아래 정렬)
+         ├─ InputField               Fill W / 높이40
          │  └─ Item / Input          amount
          │     └─ Item / FilledStyle  basic-unittext
          │        ├─ 입력값 / placeholder
@@ -2269,9 +2307,9 @@ Title / InputField Box                  V gap20 / Fill W·Hug H / padding0
 - Title / Headline은 Box 안에 중복하지 않고 Box의 앞 형제로 둔다. **제목·설명 전체와 InputField Box 사이 gap20**을 적용한다.
 - 제목은 KBFG Text Bold20/28, 설명은 실제 description-16의 KBFG Text Light16/24, 제목↔설명은 Slot gap**12**다. Title / Section의18 Bold 규칙과 혼동하지 않는다.
 - 입력은 InputField와 네이티브 amount → basic-unittext 조합을 사용한다. Title·Footer는 숨김(hasTitle=false, hasFooter=false) 상태이며 단위 “개월”은 입력 내부 우측의 unittext를 유지한다.
-- 입력폭400은 이 패턴의 기준 고정 폭이며 Box 전체 Fill과 구별한다. 직접 입력과 빠른 선택은 같은 가로 행에 두고 사이 gap**8**, 아래쪽 정렬(counter MAX)한다. Title을 노출하는 다른 변형에서도 컨트롤 하단을 맞춘다.
+- 입력+빠른 선택 버튼 그룹의 **조합 전체 폭500 고정**, 입력은 Fill, 버튼 그룹은 Hug이며 Box 전체 Fill과 구별한다. 직접 입력과 빠른 선택은 같은 가로 행에 두고 사이 gap**8**, 아래쪽 정렬(counter MAX)한다. Title을 노출하는 다른 변형에서도 컨트롤 하단을 맞춘다.
 - 빠른 선택은 실제 BoxButton secondary/small, H gap**4**, 높이40, 각 버튼 폭Hug다. 원본6/12/24/36개월과 버튼58/67/67/67폭은 현재 문구의 결과이며 기간 옵션·허용 범위는 기획을 따른다.
-- 원본 입력 행은400 +8 +271 =679폭, 높이40이다. 전체 InputField Group은 Hug이며 Box의 남는 오른쪽 공간을 채우도록 임의로 버튼을 확대하지 않는다.
+- 원본 입력 행400 +8 +271 =679는 과거 실측이다. 신규 제작은 전체500 = 입력 Fill +gap8 +버튼 그룹 Hug로 구성한다. 전체 InputField Group은 Hug이며 Box의 남는 오른쪽 공간을 채우도록 임의로 버튼을 확대하지 않는다.
 - InputField Group의 V gap12는 여러 입력 행을 넣을 때의 관계다. 원본은 자식 가로행 하나여서 추가 시각 간격이 없다. 단일 필드만 구성하는 다른 화면은 기존 단일 항목 래퍼 명명 규칙도 함께 따른다.
 
 #### 간격·크기와 적응
@@ -2284,13 +2322,13 @@ Title / InputField Box                  V gap20 / Fill W·Hug H / padding0
 | InputField Group | V gap12 / Hug |
 | 입력 ↔ 버튼 그룹 | **8** / 아래 정렬 |
 | 빠른 선택 버튼 상호 | **4** |
-| InputField | 400 fixed ×40 |
-| 가로 입력 행 | 현재679×40 |
+| InputField | Fill W ×40 |
+| 가로 입력 행 | 전체500 fixed ×40 |
 | 전체 섹션 | 원본1012×190 / Fill W·Hug H |
 
 - 원본 제목·설명64 = 제목28 +12 +설명24다. 입력 박스106 = padding64 +컨트롤40 +포함 테두리2, 전체190 =64 +20 +106이다.
 - 원본 박스는 radius12, outline1, strokesIncludedInLayout=true, fills=[]다. 신규 InputField Box는 3.0.4의 FRAME 구조와 변수 바인딩을 적용한다. 원본 테두리1을 별도 외부 padding으로 중복 추가하지 않는다.
-- 전체 폭·높이와 Box 내부 폭을 실측값으로 고정하지 않는다. 긴 제목·설명은 가용 폭에서 줄바꿈하고 Hug로 증가시킨다. Box 폭이 좁아질 때 컨트롤을 잘라내지 않고 가용 폭·기획에 맞게 입력 행을 재배치한다.
+- 전체 섹션·Box의 폭과 높이는 과거 실측값으로 고정하지 않는다. Box 안의 개별 입력 행에는 3.0.4의 전체500 기준을 적용한다. 긴 제목·설명은 가용 폭에서 줄바꿈하고 Hug로 증가시킨다. Box 폭이 좁아질 때 컨트롤을 잘라내지 않고 가용 폭·기획에 맞게 입력 행을 재배치한다.
 - 원본 InputField/Item / Input은 entered=true지만 내부 FilledStyle은 entered=false로 placeholder가 보인다. 이 불일치를 고정 템플릿으로 복제하지 않고 실제 입력값 유무에 맞게 상태를 일치시킨다.
 - “타이틀입니다”는 실제 제목으로 교체한다. “가입기간은 가입 후 변경할 수 없어요” 등의 업무 조건은 해당 기획에 있을 때만 사용한다. placeholder는 “가입기간 직접 입력”, 단위는 “개월”이지만 다른 입력 목적에서는 해당 값·단위로 교체한다.
 - P24의 기간 패턴은 Table 셀 안에서 **버튼 위→gap16→입력 아래**다. 본 패턴은 InputField Box 안에서 **입력 왼쪽→gap8→버튼 오른쪽**이다. 입력 목적이 비슷해도 부모 구성·순서·간격을 혼합하지 않는다.
