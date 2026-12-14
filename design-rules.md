@@ -131,13 +131,36 @@ Breadcrumbs는 아래의 **화면 전체 폭 배경 영역 → 중앙 고정 폭
 
 ### 3.0.3 와이어프레임의 입력·데이터 영역을 테이블로 변환 (2026-11-11 사용자 확정)
 
-- **테이블 기본 규칙의 명시적 예외:** 개별 입력에 대응하는 행 라벨·항목 제목이 기획에 명확하지 않아 라벨/값 열 구성이 부자연스러운 경우, 억지로 Table Header를 만들지 않고 P25의 `섹션 제목·설명 + Card / Surface 내부 입력 조합`을 사용한다. 상위 섹션 제목이 있다는 이유만으로 입력별 라벨도 있는 것으로 간주하지 않는다. 행 라벨이 명확한 일반 입력·데이터는 기존 Table 원칙을 유지한다.
+- **테이블 기본 규칙의 명시적 예외:** 개별 입력에 대응하는 행 라벨·항목 제목이 기획에 명확하지 않아 라벨/값 열 구성이 부자연스러운 경우, 억지로 Table Header를 만들지 않고 P25의 `섹션 제목·설명 + InputField Box 내부 입력 조합`을 사용한다. 상위 섹션 제목이 있다는 이유만으로 입력별 라벨도 있는 것으로 간주하지 않는다. 행 라벨이 명확한 일반 입력·데이터는 기존 Table 원칙을 유지한다.
 
 - **와이어프레임에서 박스·카드 형태로 표현되더라도 입력 폼과 입력된 데이터가 노출되는 영역은 기본적으로 `Title / Section + Table` 형식으로 제작한다.** 기획상의 필드·값·편집 가능 여부·선택 상태·액션은 보존하고 박스 외형을 그대로 복제하지 않는다.
 - 실제 `Table` Auto Layout을 Grid로 구성하고 라벨 열은 해당 표의 기준 고정 폭, 값·입력 영역은 Fill을 적용한다. 입력 컨트롤은 실제 디자인 시스템 인스턴스로 셀 내부에 배치한다. 여러 입력값·버튼은 셀 안에서 Auto Layout으로 조합한다.
 - 제목↔Table gap20, 독립 정보 섹션 사이 gap48을 적용한다. Table의 행 높이는 셀 콘텐츠에 맞게 Hug로 계산하고 같은 행의 셀 높이를 맞춘다.
 - **고객정보수정 화면의 ‘기본정보’ 제목 밑 설명은 기본정보 테이블 하단의 `TextList / Unordered`로 배치한다.** Table↔설명16, 설명은 size14를 사용한다. 복수 설명은 실제 `TextList Group`으로 묶고 gap4를 적용한다.
 - 분할된 기획안이 하나의 화면을 뜻하면 정보 순서를 유지해 하나의 세로 화면으로 합친다. ‘이전에 이어서/다음에 이어서’와 같은 기획 문서 연결 표시는 실제 UI에 넣지 않는다.
+
+### 3.0.4 입력 폼의 공통 래퍼: InputField Box (2026-12-14 사용자 확정)
+
+- **앞으로 입력 폼을 박스로 감쌀 때는 `InputField Box`로 구성하고, 레이어 이름도 대소문자까지 동일하게 사용한다.** 단일 입력과 복수 입력 모두에 적용한다. 이 규칙은 P10의 단일 래퍼 이름과 P25의 입력 폼을 Card / Surface로 감싸라는 이전 지침보다 우선한다.
+- `InputField Box`는 입력 폼을 담는 사용자 정의 Auto Layout FRAME이다. 실제 `InputField` 컴포넌트 인스턴스와 내부 Title·Input·Footer·Affix 구조, 서체·토큰 바인딩은 유지하며 Detach하지 않는다.
+- 기본 구조는 아래와 같다. 제목은 박스 앞 형제로 두며, 반복 입력은 `InputField Group`으로 묶는다. 단일 입력은 불필요한 Group 없이 Box 바로 아래 배치할 수 있다.
+
+```text
+Title / InputField Box                  V / Fill W·Hug H
+├─ Title / Headline                     실제 인스턴스 / 기획에 맞는 제목
+└─ InputField Box                       사용자 정의 FRAME / V / Fill W·Hug H
+   └─ InputField Group                  V / Fill W·Hug H / padding0 / gap16
+      ├─ InputField                     실제 인스턴스
+      ├─ InputField / Contents          입력과 관련 안내·버튼의 조합
+      └─ InputField                     실제 인스턴스
+```
+
+- **기본 Box 스펙:** V Auto Layout, Fill W·Hug H, padding 사방32, gap0, radius12, fills=[], 안쪽 테두리1. padding·radius·테두리 색상은 검증된 KBDS 변수 바인딩을 재사용한다. 테두리 포함 레이아웃을 유지하고 테두리 두께를 padding에 중복 가산하지 않는다.
+- **복수 입력 간격:** InputField Group의 기본 gap16이며 필드 내부 Title↔입력 gap8과 구별한다. 입력·안내·버튼 조합 내부의 P13/P25 고유 gap과 정렬은 유지한다.
+- **제목↔Box 간격:** 기본20을 유지한다. 참조 화면의 실측20도 동일하다. 입력폭400·500과 Box 전체폭892는 해당 콘텐츠의 관찰값이며 전역 고정 폭으로 사용하지 않는다. 메인 콘텐츠의 Fill 정책과 기획별 입력 규격을 따른다.
+- P10의 muted 단일 선택 박스처럼 표면·padding에 명시적 별도 규격이 있는 패턴은 해당 스펙을 유지하되 래퍼 명칭은 `InputField Box`로 통일한다. 기존 화면의 과거 실측 기록은 신규 기본 스펙보다 우선하지 않는다.
+- 이 규칙은 **입력 폼의 박스 래퍼**에 적용한다. 조회용 Card / Surface, Data Block·Text Box나 명시적으로 기획된 Table 셀 구조까지 일괄 변경하지 않는다. 입력 폼을 감싸는 박스와 Table 적용 여부를 혼동하지 않는다.
+- 신규 제작 검수 시 Box 이름·Auto Layout·padding·Fill/Hug, 실제 InputField 연결·서체·토큰, 잘림·겹침을 한 번 확인한다. 참조 화면 URL은 기록하지 않는다.
 
 ### 3.1 화면의 기본 3단 구조
 일반 화면은 최상위에서 다음 3개 기본 영역 프레임으로 분할합니다. (Popup 컴포넌트 내부 영역명은 대소문자를 구분하여 `Header`, `Body`, `Footer` 사용)
@@ -183,7 +206,7 @@ Breadcrumbs는 아래의 **화면 전체 폭 배경 영역 → 중앙 고정 폭
 ├─ InputField
 ├─ InputField
 └─ InputField
-그룹 명칭 예시:Text GroupTextList Group (기본 gap: 4px / spacing/xs)InputField GroupDataList Group (기본 gap: 12px)Card Group (기본 gap: 12px)Data Block Group (기본 gap: 12px)Text Box Group (기본 gap: 12px)Accordion GroupRadio GroupCheckbox Group12.5 단일 항목의 래퍼단일 항목을 배치 목적으로 감싸는 경우 Group을 붙이지 않고 해당 컴포넌트 명칭을 그대로 사용합니다.PlaintextInputField (Auto Layout 래퍼)
+그룹 명칭 예시:Text GroupTextList Group (기본 gap: 4px / spacing/xs)InputField GroupDataList Group (기본 gap: 12px)Card Group (기본 gap: 12px)Data Block Group (기본 gap: 12px)Text Box Group (기본 gap: 12px)Accordion GroupRadio GroupCheckbox Group12.5 단일 항목의 래퍼입력 폼의 박스 래퍼는 단일 항목이어도 3.0.4에 따라 InputField Box로 명명합니다. 그 밖에 단일 항목을 배치 목적으로 감싸는 경우 Group을 붙이지 않고 해당 컴포넌트 명칭을 그대로 사용합니다.PlaintextInputField (Auto Layout 래퍼)
 └─ InputField (컴포넌트 인스턴스)
 12.6 서로 다른 두 요소의 결합 ([요소 1] / [요소 2])실제 구성 요소의 대표 명칭을 /로 연결합니다. 세부 유형(Title / Page, Title / Section)은 대표 명칭인 Title로 정리하며, Group이나 Button Area와 같은 역할 명칭은 보존합니다.자식 구성부모 레이어 이름Title / Page + InputFieldTitle / InputFieldTitle / Section + InputField GroupTitle / InputField GroupTitle / Section + List GroupTitle / List GroupTitle / Element + TextTitle / TextInputField Group + Button AreaInputField Group / Button AreaCard Group + Button AreaCard Group / Button AreaText + TextList GroupText / TextList Group12.7 여러 종류의 콘텐츠 결합 ([첫 요소] / Contents)서로 다른 3개 이상의 덩어리 또는 제목과 복합 본문을 묶을 때는 [첫 요소의 대표 명칭] / Contents로 명명합니다.PlaintextTitle / Contents
 ├─ Title / Page
@@ -1080,10 +1103,10 @@ Tab / Contents                         V / gap 20 / Fill W·Hug H
 ### P10. 목적에 맞게 감싼 단일 InputField의 명명과 배치
 
 - 원본 래퍼 `InputField box` / `88:25528` 안에 실제 `InputField` 인스턴스 `88:25529` 하나가 들어 있다.
-- **신규 생성 시 래퍼는 `InputField`로 명명한다.** 단일 항목을 특정 배치·표면 목적으로 감싼 구조이므로 `InputField box`나 `InputField Group`으로 부르지 않는다. 기존 단일 항목 래퍼 규칙과 동일하다.
+- **신규 생성 시 입력 폼의 박스 래퍼는 `InputField Box`로 명명한다 (3.0.4 우선).** 단일 항목이어도 동일하며 `InputField Group`으로 부르지 않는다. 아래 표면·배치 값은 이 muted 단일 선택 패턴의 별도 규격이다.
 
 ```text
-InputField                            사용자 정의 Auto Layout 래퍼
+InputField Box                        사용자 정의 Auto Layout 래퍼
 └─ InputField                         실제 컴포넌트 인스턴스
    └─ Item / Input
       └─ Item / FilledStyle
@@ -2214,26 +2237,24 @@ Table / Cell
 원본의 구조·상태·간격과 네 영역의 실제 캡처를 대조했다. 원본은 변경하지 않았으며 화면 링크는 기록하지 않는다.
 
 
-### P25. 명확한 행 라벨이 없는 입력: 제목·설명 + Card / Surface
+### P25. 명확한 행 라벨이 없는 입력: 제목·설명 + InputField Box
 
 #### 적용 조건과 판단
 
 - 데이터 조회·입력은 기본적으로 Table을 사용한다. 다만 **입력별 라벨·항목명이 기획에 명확하게 제시되지 않아 라벨/값 2열을 구성하기 어려운 입력 묶음**은 이 패턴으로 구성한다.
 - 상위 섹션의 제목이나 안내 설명은 있어도 입력 자체에 대응하는 행 제목이 없을 수 있다. 테이블을 만들기 위해 임의의 Header 라벨을 발명하거나 섹션 제목을 중복해 넣지 않는다.
-- **Title / Headline과 설명을 바깥에 두고, 입력·관련 빠른 선택 버튼을 실제 Card / Surface로 감싼다.** Card / Surface는 단순 FRAME 아웃라인이나 Data Block·Text Box로 대체하지 않는다.
-- Card 기본 padding20은 사용자 확정값 **사방32**로 변경하고 토큰을 바인딩한다. P11의 원본 Slot·Body 등 계층 보존 원칙을 함께 적용한다.
-- 원본 입력 박스는 FRAME이다. 향후 제작은 실제 적절한 outline Card / Surface 인스턴스로 전환하며 Detach하지 않는다. 확인되지 않은 Card key를 원본 자산인 것처럼 기록하지 않는다.
+- **Title / Headline과 설명을 바깥에 두고, 입력·관련 빠른 선택 버튼을 `InputField Box`로 감싼다 (3.0.4 우선).** Box는 사용자 정의 Auto Layout FRAME이며 입력 컴포넌트 인스턴스를 유지한다.
+- Box는 padding 사방32·radius12·안쪽 테두리1·fills=[]와 해당 KBDS 변수 바인딩을 사용한다. 입력 폼을 감싸기 위해 Card / Surface로 전환하지 않는다.
 
 #### 구조와 컴포넌트 조합
 
 ```text
-Title / InputField Group                V gap20 / Fill W·Hug H / padding0
+Title / InputField Box                  V gap20 / Fill W·Hug H / padding0
 ├─ Title / Headline                     실제 인스턴스 / align=left
 │  └─ Slot                              V gap12
 │     ├─ 제목                           Item / Label / headline
 │     └─ 설명                           Item / Label / description-16
-└─ Card / Surface                       실제 인스턴스 / padding32 / Fill W·Hug H
-   └─ 원본 Slot 구조
+└─ InputField Box                       사용자 정의 FRAME / padding32 / Fill W·Hug H
       └─ InputField Group               V gap12 / Hug W·Hug H
          └─ InputField / BoxButton Group  H gap8 / MIN·MAX(아래 정렬)
             ├─ InputField               400 fixed / 높이40
@@ -2245,12 +2266,12 @@ Title / InputField Group                V gap20 / Fill W·Hug H / padding0
                └─ BoxButton × N         secondary/small / 높이40
 ```
 
-- Title / Headline은 카드 안에 중복하지 않고 카드의 앞 형제로 둔다. **제목·설명 전체와 Card 사이 gap20**을 적용한다.
+- Title / Headline은 Box 안에 중복하지 않고 Box의 앞 형제로 둔다. **제목·설명 전체와 InputField Box 사이 gap20**을 적용한다.
 - 제목은 KBFG Text Bold20/28, 설명은 실제 description-16의 KBFG Text Light16/24, 제목↔설명은 Slot gap**12**다. Title / Section의18 Bold 규칙과 혼동하지 않는다.
 - 입력은 InputField와 네이티브 amount → basic-unittext 조합을 사용한다. Title·Footer는 숨김(hasTitle=false, hasFooter=false) 상태이며 단위 “개월”은 입력 내부 우측의 unittext를 유지한다.
-- 입력폭400은 이 패턴의 기준 고정 폭이며 카드 전체 Fill과 구별한다. 직접 입력과 빠른 선택은 같은 가로 행에 두고 사이 gap**8**, 아래쪽 정렬(counter MAX)한다. Title을 노출하는 다른 변형에서도 컨트롤 하단을 맞춘다.
+- 입력폭400은 이 패턴의 기준 고정 폭이며 Box 전체 Fill과 구별한다. 직접 입력과 빠른 선택은 같은 가로 행에 두고 사이 gap**8**, 아래쪽 정렬(counter MAX)한다. Title을 노출하는 다른 변형에서도 컨트롤 하단을 맞춘다.
 - 빠른 선택은 실제 BoxButton secondary/small, H gap**4**, 높이40, 각 버튼 폭Hug다. 원본6/12/24/36개월과 버튼58/67/67/67폭은 현재 문구의 결과이며 기간 옵션·허용 범위는 기획을 따른다.
-- 원본 입력 행은400 +8 +271 =679폭, 높이40이다. 전체 InputField Group은 Hug이며 카드의 남는 오른쪽 공간을 채우도록 임의로 버튼을 확대하지 않는다.
+- 원본 입력 행은400 +8 +271 =679폭, 높이40이다. 전체 InputField Group은 Hug이며 Box의 남는 오른쪽 공간을 채우도록 임의로 버튼을 확대하지 않는다.
 - InputField Group의 V gap12는 여러 입력 행을 넣을 때의 관계다. 원본은 자식 가로행 하나여서 추가 시각 간격이 없다. 단일 필드만 구성하는 다른 화면은 기존 단일 항목 래퍼 명명 규칙도 함께 따른다.
 
 #### 간격·크기와 적응
@@ -2258,8 +2279,8 @@ Title / InputField Group                V gap20 / Fill W·Hug H / padding0
 | 관계/영역 | 값 |
 |---|---|
 | 섹션 제목 ↔ 설명 | 12 |
-| 제목·설명 묶음 ↔ Card | **20** |
-| Card padding | **32 사방** |
+| 제목·설명 묶음 ↔ InputField Box | **20** |
+| InputField Box padding | **32 사방** |
 | InputField Group | V gap12 / Hug |
 | 입력 ↔ 버튼 그룹 | **8** / 아래 정렬 |
 | 빠른 선택 버튼 상호 | **4** |
@@ -2268,11 +2289,11 @@ Title / InputField Group                V gap20 / Fill W·Hug H / padding0
 | 전체 섹션 | 원본1012×190 / Fill W·Hug H |
 
 - 원본 제목·설명64 = 제목28 +12 +설명24다. 입력 박스106 = padding64 +컨트롤40 +포함 테두리2, 전체190 =64 +20 +106이다.
-- 원본 박스는 radius12, outline1, strokesIncludedInLayout=true, fills=[]다. 신규 Card는 실제 outline variant의 표면·라운드·테두리를 유지하면서 padding32를 적용한다. 원본 테두리1을 별도 외부 padding으로 중복 추가하지 않는다.
-- 전체 폭·높이와 카드 내부 폭을 실측값으로 고정하지 않는다. 긴 제목·설명은 가용 폭에서 줄바꿈하고 Hug로 증가시킨다. 카드 폭이 좁아질 때 컨트롤을 잘라내지 않고 가용 폭·기획에 맞게 입력 행을 재배치한다.
+- 원본 박스는 radius12, outline1, strokesIncludedInLayout=true, fills=[]다. 신규 InputField Box는 3.0.4의 FRAME 구조와 변수 바인딩을 적용한다. 원본 테두리1을 별도 외부 padding으로 중복 추가하지 않는다.
+- 전체 폭·높이와 Box 내부 폭을 실측값으로 고정하지 않는다. 긴 제목·설명은 가용 폭에서 줄바꿈하고 Hug로 증가시킨다. Box 폭이 좁아질 때 컨트롤을 잘라내지 않고 가용 폭·기획에 맞게 입력 행을 재배치한다.
 - 원본 InputField/Item / Input은 entered=true지만 내부 FilledStyle은 entered=false로 placeholder가 보인다. 이 불일치를 고정 템플릿으로 복제하지 않고 실제 입력값 유무에 맞게 상태를 일치시킨다.
 - “타이틀입니다”는 실제 제목으로 교체한다. “가입기간은 가입 후 변경할 수 없어요” 등의 업무 조건은 해당 기획에 있을 때만 사용한다. placeholder는 “가입기간 직접 입력”, 단위는 “개월”이지만 다른 입력 목적에서는 해당 값·단위로 교체한다.
-- P24의 기간 패턴은 Table 셀 안에서 **버튼 위→gap16→입력 아래**다. 본 패턴은 Card 안에서 **입력 왼쪽→gap8→버튼 오른쪽**이다. 입력 목적이 비슷해도 부모 구성·순서·간격을 혼합하지 않는다.
+- P24의 기간 패턴은 Table 셀 안에서 **버튼 위→gap16→입력 아래**다. 본 패턴은 InputField Box 안에서 **입력 왼쪽→gap8→버튼 오른쪽**이다. 입력 목적이 비슷해도 부모 구성·순서·간격을 혼합하지 않는다.
 
 #### 재사용 자산
 
