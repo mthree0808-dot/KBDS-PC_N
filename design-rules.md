@@ -740,13 +740,52 @@ Title / Table                       V / gap 20
 
 ### P05. 완료 화면의 BODY 구성과 간격
 
-#### 출처와 범위
+#### 확정 패턴 — Feedback, DataList Groups, ButtonGroup
+
+- 완료 결과를 계좌번호·계좌명처럼 항목과 값으로 보여 줄 때는 `DataList Groups`를 사용한다. 이 완료 화면의 DataList 스타일은 일반 `Data Block`의 기본 규격과 구분한다. 기획에 결과 표가 명시된 경우에는 이 절의 표 패턴을 적용한다.
+
+```text
+## BODY
+└─ Container 2                  V / Fill W·Hug H / gap48
+   ├─ Feedback                  V / Fill W·Hug H / 상하 padding20 / 중앙
+   │  └─ Feedback               large / Fill W·Hug H / gap20 / 중앙
+   ├─ DataList Groups           V / Fill W·Hug H / padding32 / gap12 / radius12
+   │  ├─ DataList               split / size16 / hasDivider=true
+   │  │  ├─ Slot-contentWidth   H / Fill W·Hug H / gap12
+   │  │  │  ├─ Item / Slot     label / Hug W / 왼쪽 정렬
+   │  │  │  └─ Item / Slot     data / Fill W / 오른쪽 정렬
+   │  │  └─ Divider Area        상단 padding12 / Divider / Horizontal secondary 1px
+   │  └─ DataList               split / size16 / hasDivider=false / 마지막 행
+   └─ ButtonGroup               V / Fill W·Hug H / 중앙
+      └─ ButtonGroup            large / 실제 버튼 수는 기획에 따름
+```
+
+- 완료 피드백은 `Feedback` large를 쓰고, 아이콘과 완료 문구를 중앙 정렬한다. 아이콘과 문구 간격은 20px, 래퍼 상하 여백은 20px이다. 완료 문구는 KBFG Text Bold 20/28이다. 확인 버튼 하나인 경우 참조의 154×56 primary 버튼을 중앙에 둔다. Feedback↔DataList Groups와 DataList Groups↔ButtonGroup 간격은 각각 48px이다.
+- `DataList Groups`는 사방 padding32(`spacing/5xl`), 행 사이 gap12(`spacing/lg`), 라운드12(`radius/md`), 안쪽 테두리1(`stroke/md`, `border/neutral/secondary-muted`)로 구성한다. 테두리는 레이아웃에 포함하고 배경은 `fills=[]`로 둔다. 완료 본문 폭에 맞춰 Fill, 높이는 Hug를 적용한다.
+- 각 행은 라이브러리 `DataList` 인스턴스의 `layout=split`, `size=16`, `accordion=false`를 쓴다. `Slot-contentWidth`에 왼쪽 `Item / Slot`(`label`)을 Hug, 오른쪽 `Item / Slot`(`data`)을 Fill로 두고 값은 오른쪽에 정렬한다. 슬롯의 가로 간격은 12px이다. 항목명·값·행 수는 기획에 따른다.
+- 마지막 행을 제외한 행은 `hasDivider#1664:4=true`, 마지막 행과 한 행뿐인 경우는 false다. 구분선은 행 자체의 `Divider / Horizontal` secondary 1px을 사용한다. 행 내용 → 12px → 구분선 → 12px → 다음 행 내용 순서로 배치한다.
+- 왼쪽 항목명은 KBFG Text Light 16/24, 오른쪽 일반 값은 KBFG Text Medium 16/24, 계좌번호 같은 숫자 값은 Pretendard Regular 17/24를 적용한다. 행 높이는 값의 줄 수에 맞게 Hug로 계산한다.
+- 확정 계좌관리 화면의 관찰값은 화면1920, BODY1280, 메인892, DataList 안쪽826이다. 기존 확정본을 재사용할 때는 해당 화면의 BODY 폭을 유지한다. 다른 신규 화면의 BODY 폭은 3.0절을 따르고 DataList를 892px로 고정하지 않는다.
+
+| 재사용 자산 | 컴포넌트 키 |
+|---|---|
+| Feedback / large | `d421043c19670294d67d1a724db0c2d35a5feb14` |
+| DataList / split·16·accordion=false·expanded=false | `4e69d2a94012a8bfe4997712c99664fe2d2ca4d3` |
+| Item / Slot / label·16 | `e84dbc76d9972245c006d6100b3e97c5863ead82` |
+| Item / Slot / data·16 | `b460250c734f0b1fe10b7f82999d981dd438ec9f` |
+| Divider / Horizontal / secondary·1px | `b154a5e09047df6dcbf02775b74e664260c48b01` |
+
+#### 기획에 결과 표가 있는 완료 화면
+
+아래는 완료 결과를 표로 표시하도록 기획한 화면의 참고 규격이다.
+
+##### 기존 표 예시
 
 - 확인일: 2026-11-10. 파일 `2MavuzZhNpHpqer5fk3ML4`, 페이지 `2:278`.
 - 원본 지정 노드는 해당 완료 화면의 HEADER였다. 부모 `Case_완료` / `88:24679`에서 실제 BODY `88:24684`를 찾아 **BODY 안 구성과 간격만** 기록했다. 헤더·푸터와 완료 이후 업무 동작은 기록 범위에서 제외한다.
 - Figma 원본은 수정하지 않았다.
 
-#### 구조
+##### 표 구성
 
 ```text
 ## BODY                           V / gap 48 / padding 48 40
