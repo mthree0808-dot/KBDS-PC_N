@@ -141,8 +141,23 @@ Breadcrumbs는 아래의 **화면 전체 폭 배경 영역 → 중앙 고정 폭
 
 ### 3.0.4 입력 폼의 공통 래퍼: InputField Box와 Grid
 
-- 입력 섹션은 `Container 2` 등 본문 래퍼의 직속 자식인 `InputField Box`로 배치한다. 섹션 하나를 박스 하나로 구성하고, 입력 섹션을 감싸던 `Title / StepIndicator`·`Title / InputField Box` 등 배치용 외곽 프레임이 있으면 내부 Box를 본문의 원래 순서로 승격한다. `Title / StepIndicator`는 화면 상단의 페이지 제목과 실제 단계 표시기 조합에 사용한다. `InputField Box`는 세로 Auto Layout, Fill W·Hug H, 사방 padding32, radius12, 안쪽 테두리1이다. `surface/neutral/quaternary-muted` 배경과 `border/neutral/secondary-muted` 테두리를 바인딩하고 테두리를 레이아웃에 포함한다.
-- 섹션 제목이나 안내문이 있는 폼은 `InputField Box`의 첫 자식에 `Title` 프레임을 둔다. 실제 `Title / Section` 인스턴스와 기존 제목·안내 문구를 사용한다. `Title` 프레임은 Fill W·Hug H, padding0이며 `Title / Section` 슬롯 안의 제목과 설명 간격은 8px이다. 제목 묶음 아래 24px에 입력 Grid `Body`를 둔다. 폼 박스가 연속될 때 박스 사이 간격도 24px이다.
+- 입력 섹션 하나를 `InputField Box` 하나로 구성한다. 폼 박스가 연속되면 원래 순서대로 `InputField Box Group`에 넣고, 하나만 있으면 `Container 2` 등 본문 래퍼에 바로 둔다. `Title / StepIndicator`에는 페이지 제목과 실제 단계 표시기를 배치한다. `InputField Box`는 세로 Auto Layout, Fill W·Hug H, 사방 padding32, radius12, 안쪽 테두리1이다. `surface/neutral/quaternary-muted` 배경과 `border/neutral/secondary-muted` 테두리를 바인딩하고 테두리를 레이아웃에 포함한다.
+- 섹션 제목이나 안내문이 있는 폼은 `InputField Box`의 첫 자식에 `Title` 프레임을 둔다. 실제 `Title / Section` 인스턴스와 기존 제목·안내 문구를 사용한다. `Title` 프레임은 Fill W·Hug H, padding0이며 `Title / Section` 슬롯 안의 제목과 설명 간격은 8px이다. 제목 묶음 아래 24px에 입력 Grid `Body`를 둔다.
+
+#### 본문 구조와 섹션 간격
+
+```text
+Container 2                     V / Fill W·Hug H / gap48 (spacing/7xl)
+├─ Title / StepIndicator        H / Fill W·Hug H / padding0
+├─ InputField Box Group         V / Fill W·Hug H / padding0 / gap24 (spacing/3xl)
+│  ├─ InputField Box            첫 번째 입력 섹션
+│  └─ InputField Box            다음 입력 섹션
+└─ ButtonGroup                  V / Fill W·Hug H / padding0 / 가운데 정렬
+   └─ ButtonGroup               실제 인스턴스
+```
+
+- 상단 제목과 입력 폼 사이, 입력 폼과 하단 CTA 사이의 간격은 각각 48px이다. 본문 세로 Auto Layout의 `itemSpacing`에 `spacing/7xl`을 바인딩한다. 폼 박스 사이의 24px은 `InputField Box Group`의 `itemSpacing`에 `spacing/3xl`을 바인딩한다.
+- 상단 `Title / StepIndicator`와 하단 `ButtonGroup` 래퍼의 패딩은 사방 0px로 둔다. 섹션 간격을 확보하려고 제목 아래나 버튼 위에 패딩을 추가하지 않는다.
 
 #### Grid 구조와 셀 구성
 
@@ -177,7 +192,8 @@ InputField Box                   V / Fill W·Hug H / padding32 / gap24
 
 | 용도 | 변수 이름 / 확인값 | key |
 |---|---|---|
-| Grid 행·열, 박스·섹션 제목 묶음 간격 | `spacing/3xl` / 24 | `66fd0b70f3b70ba3c427cc46afb3ea70baf7680e` |
+| 본문에서 제목·입력 폼·CTA 사이 간격 | `spacing/7xl` / 48 | `0828de47528b32f0cd679d06a75e61169b841246` |
+| 폼 박스 사이, Box 내부 제목·입력 사이, Grid 행·열 간격 | `spacing/3xl` / 24 | `66fd0b70f3b70ba3c427cc46afb3ea70baf7680e` |
 | Box 안쪽 여백 | `spacing/5xl` / 32 | `403b2e3136ffc6d8206f6e63e2f62f235a5d3ae8` |
 | 라벨 상단 여백, 내부 입력·버튼 간격 | `spacing/md` / 8 | `2277b8d1df86cdf8204cdac92209643941df242f` |
 | Box 라운드 | `radius/md` / 12 | `16da1cc97c57d6761a55ddc78acdbee223f04119` |
@@ -189,7 +205,7 @@ InputField Box                   V / Fill W·Hug H / padding32 / gap24
 
 #### 완료 검수
 
-- 본문의 직속 입력 섹션 이름이 `InputField Box`이고, 섹션 제목과 Grid가 각각 `Title`과 `Body`로 Box 바로 아래에 있는지 확인한다.
+- 본문의 제목·입력 폼·CTA 사이 간격이 48px이고 상단 `Title / StepIndicator`와 하단 `ButtonGroup`의 패딩이 0px인지 확인한다. 박스가 연속되면 `InputField Box Group` 내부에서 24px 간격을 확인한다. 섹션 제목과 Grid는 각각 `Title`과 `Body`로 각 `InputField Box` 바로 아래에 있는지 확인한다.
 - 저장 후 `Body`가 `GRID`이며 트랙이 160px 고정 + 1fr, 행 높이가 Hug, 행·열 간격이 각각 24px인지 확인한다. 같은 행의 `Title`과 `Body`가 서로 다른 열에 있고, 왼쪽 제목과 오른쪽 컨트롤이 중복 없이 노출되는지 확인한다.
 - 제목·안내문이 있는 경우 Box 내부의 `Title`과 Grid 간격24를 확인한다. 입력 영역500, 입력+버튼 조합 전체500, 제목 및 입력 상태 보존, 토큰·서체·화면의 잘림과 겹침을 확인한다. 참조 URL과 파일 종속 노드 ID는 MD에 기록하지 않는다.
 
