@@ -141,7 +141,7 @@ Breadcrumbs는 아래의 **화면 전체 폭 배경 영역 → 중앙 고정 폭
 
 ### 3.0.4 입력 폼의 공통 래퍼: InputField Box와 Grid
 
-- 입력 폼의 바깥 래퍼 이름은 `InputField Box`로 통일한다. 참조의 바깥 `Container`와 같은 역할을 한다. 바깥 래퍼는 세로 Auto Layout, Fill W·Hug H, 사방 padding32, radius12, 안쪽 테두리1이다. `surface/neutral/quaternary-muted` 배경과 `border/neutral/secondary-muted` 테두리를 바인딩하고 테두리를 레이아웃에 포함한다.
+- 입력 섹션은 `Container 2` 등 본문 래퍼의 직속 자식인 `InputField Box`로 배치한다. 섹션 하나를 박스 하나로 구성하고, 입력 섹션을 감싸던 `Title / StepIndicator`·`Title / InputField Box` 등 배치용 외곽 프레임이 있으면 내부 Box를 본문의 원래 순서로 승격한다. `Title / StepIndicator`는 화면 상단의 페이지 제목과 실제 단계 표시기 조합에 사용한다. `InputField Box`는 세로 Auto Layout, Fill W·Hug H, 사방 padding32, radius12, 안쪽 테두리1이다. `surface/neutral/quaternary-muted` 배경과 `border/neutral/secondary-muted` 테두리를 바인딩하고 테두리를 레이아웃에 포함한다.
 - 섹션 제목이나 안내문이 있는 폼은 `InputField Box`의 첫 자식에 `Title` 프레임을 둔다. 실제 `Title / Section` 인스턴스와 기존 제목·안내 문구를 사용한다. `Title` 프레임은 Fill W·Hug H, padding0이며 `Title / Section` 슬롯 안의 제목과 설명 간격은 8px이다. 제목 묶음 아래 24px에 입력 Grid `Body`를 둔다. 폼 박스가 연속될 때 박스 사이 간격도 24px이다.
 
 #### Grid 구조와 셀 구성
@@ -189,6 +189,7 @@ InputField Box                   V / Fill W·Hug H / padding32 / gap24
 
 #### 완료 검수
 
+- 본문의 직속 입력 섹션 이름이 `InputField Box`이고, 섹션 제목과 Grid가 각각 `Title`과 `Body`로 Box 바로 아래에 있는지 확인한다.
 - 저장 후 `Body`가 `GRID`이며 트랙이 160px 고정 + 1fr, 행 높이가 Hug, 행·열 간격이 각각 24px인지 확인한다. 같은 행의 `Title`과 `Body`가 서로 다른 열에 있고, 왼쪽 제목과 오른쪽 컨트롤이 중복 없이 노출되는지 확인한다.
 - 제목·안내문이 있는 경우 Box 내부의 `Title`과 Grid 간격24를 확인한다. 입력 영역500, 입력+버튼 조합 전체500, 제목 및 입력 상태 보존, 토큰·서체·화면의 잘림과 겹침을 확인한다. 참조 URL과 파일 종속 노드 ID는 MD에 기록하지 않는다.
 
@@ -2324,19 +2325,18 @@ Table / Cell
 #### 구조와 컴포넌트 조합
 
 ```text
-Title / InputField Box                  V / Fill W·Hug H / padding0
-└─ InputField Box                       사용자 정의 FRAME / padding32 / V gap24 / Fill W·Hug H
-   ├─ Title                             V / Fill W·Hug H / padding0
-   │  └─ Title / Section                실제 인스턴스 / 슬롯 내부 gap8
-   └─ InputField Group               V gap24 / Hug W·Hug H
-      └─ InputField / BoxButton Group  H gap8 / Fixed W500 / MIN·MAX(아래 정렬)
-         ├─ InputField               Fill W / 높이40
-         │  └─ Item / Input          amount
-         │     └─ Item / FilledStyle  basic-unittext
-         │        ├─ 입력값 / placeholder
-         │        └─ unittext        개월
-         └─ BoxButton Group          H gap4 / Hug W·Hug H
-            └─ BoxButton × N         secondary/small / 높이40
+InputField Box                       사용자 정의 FRAME / padding32 / V gap24 / Fill W·Hug H
+├─ Title                             V / Fill W·Hug H / padding0
+│  └─ Title / Section                실제 인스턴스 / 슬롯 내부 gap8
+└─ InputField Group               V gap24 / Hug W·Hug H
+   └─ InputField / BoxButton Group  H gap8 / Fixed W500 / MIN·MAX(아래 정렬)
+      ├─ InputField               Fill W / 높이40
+      │  └─ Item / Input          amount
+      │     └─ Item / FilledStyle  basic-unittext
+      │        ├─ 입력값 / placeholder
+      │        └─ unittext        개월
+      └─ BoxButton Group          H gap4 / Hug W·Hug H
+         └─ BoxButton × N         secondary/small / 높이40
 ```
 
 - `Title / Section` 인스턴스를 감싼 `Title`은 Box 안에서 입력 그룹 앞에 둔다. **제목·설명 묶음과 입력 그룹 사이의 간격은 24px**이다.
