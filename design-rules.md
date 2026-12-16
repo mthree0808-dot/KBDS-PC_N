@@ -177,7 +177,7 @@ Title / InputField Box                  V / Fill W·Hug H / gap24
 ```
 
 - **기본 Box:** V Auto Layout, Fill W·Hug H, padding 사방32, radius12, 안쪽 테두리1. 배경은 `surface/neutral/quaternary-muted`(확인한 밝은 모드에서 흰색), 테두리는 `border/neutral/secondary-muted`를 바인딩한다. 기존 기본값 `fills=[]`는 이 입력 폼의 기본 표면에 적용하지 않는다. Box가 단일 InputField Group만 감싸면 자체 gap0이며, 내부 항목의 간격은 Group에서 관리한다. 검증된 KBDS 변수 바인딩과 테두리 포함 레이아웃을 유지하며 테두리를 padding에 중복 가산하지 않는다.
-- **InputField Group:** 독립 입력 항목 사이의 세로 gap은24(`spacing/3xl`)다. 과거 기본 gap16 대신24를 적용한다. 필드 내부 Title↔입력 gap8, 주소 등 동일 항목 안의 연속 입력 간격8, 입력↔외부 버튼 gap8과 구별한다. 원형이 관리하는 특수 조합의 내부 간격·정렬은 유지하며, 모든 자손 gap을24로 일괄 변경하지 않는다.
+- **InputField Group:** 독립 입력 항목 사이의 세로 gap은24(`spacing/3xl`)다. 과거 기본 gap16 대신24를 적용한다. 가로 라벨↔입력은24이며, 주소 등 동일 항목 안의 연속 입력 간격8·입력↔외부 버튼 gap8과 구별한다. 세로 원형을 내부 본문으로 재사용할 때의 고유 gap8을 가로 라벨 간격으로 적용하지 않는다. 원형이 관리하는 특수 조합의 내부 간격·정렬은 유지하며, 모든 자손 gap을24로 일괄 변경하지 않는다.
 - **섹션 제목·설명 묶음↔Box:** 기존 형제 계층을 유지하고 간격은24를 적용한다. 연속된 입력 폼 Box 묶음의 Box 사이도24이며 바깥 묶음 padding은0이다. 과거 이 입력 폼의 제목↔Box gap20은24로 갱신한다. 일반 Table이나 다른 비입력 섹션의 간격을 일괄 변경하지 않는다. Box 전체폭은 메인 콘텐츠의 Fill 규칙을 따르며 참조 실측892를 전역 고정 폭으로 사용하지 않는다.
 - **서체·컨트롤 스타일:** 공통2장 및 실제 KBDS 스타일을 따른다. 확인한 섹션 제목은 KBFG Text Bold18/25, 설명은 KBFG Text Light14/20, 항목 제목은 KBFG Text Bold14/20이다. 항목 제목은 기존 컴포넌트 native Title 안에 적용하고 바깥 라벨을 만들지 않는다. 숫자는 Pretendard 원칙을 유지하며, 참조의 영문 입력값에 사용된 숫자 스타일을 모든 일반 UI 문구에 확대 적용하지 않는다. 한 줄 입력 컨트롤의 높이40 및 entered·disabled·placeholder·radio의 네이티브 상태와 토큰을 유지한다. 참고 화면의 고정 박스 높이는 복제하지 않고 Hug로 계산한다.
 - P10의 muted 단일 선택 박스 등 명시적 표면·padding 예외는 유지하되 래퍼 이름은 InputField Box로 통일하고 항목 폭은 아래 기준을 적용한다.
