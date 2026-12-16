@@ -139,39 +139,41 @@ Breadcrumbs는 아래의 **화면 전체 폭 배경 영역 → 중앙 고정 폭
 - **고객정보수정 화면의 ‘기본정보’ 제목 밑 설명은 기본정보 테이블 하단의 `TextList / Unordered`로 배치한다.** Table↔설명16, 설명은 size14를 사용한다. 복수 설명은 실제 `TextList Group`으로 묶고 gap4를 적용한다.
 - 분할된 기획안이 하나의 화면을 뜻하면 정보 순서를 유지해 하나의 세로 화면으로 합친다. ‘이전에 이어서/다음에 이어서’와 같은 기획 문서 연결 표시는 실제 UI에 넣지 않는다.
 
-### 3.0.4 입력 폼의 공통 래퍼: InputField Box (2026-12-16 스타일 갱신)
+### 3.0.4 입력 폼의 공통 래퍼: InputField Box (2026-12-16 병렬 배치 확정)
 
 - **입력 폼을 박스로 감쌀 때는 `InputField Box`로 구성하고, 레이어 이름도 대소문자까지 동일하게 사용한다.** 단일 입력과 복수 입력 모두에 적용한다. 이 절은 P10의 단일 래퍼 이름, P25의 이전 Card / Surface 지침 및 InputField Box 내부 항목의 과거 폭400·행폭570/580/679 실측보다 우선한다.
-- **스타일과 구조의 적용 기준:** 입력 폼의 padding·간격·표면·서체는 이 절의 최신 스타일 규칙을 적용한다. 레이어 계층·역할·명칭은 기존 MD 규칙을 유지한다. 참조 시안의 `Card Contents`·`Container`·`Title`·`body` 명칭, 섹션 제목을 Box 안에 넣는 계층, 별도 라벨 열과 Grid 구조를 그대로 복제하지 않는다. 입력별 제목은 기존 native Title 규칙을 유지하며 라벨 열160/120 또는 라벨 상단 padding8을 신규 공통 규칙으로 추가하지 않는다.
+- **스타일과 구조의 적용 기준:** 입력 폼은 **왼쪽 항목 제목 + 오른쪽 입력 영역의 병렬 배치**로 구성한다. `InputField Box`·`InputField Group`·`InputField`·`SegmentedControl / InputField`·`InputField / BoxButton` 등 기존 역할·명칭은 유지하되, 이를 제목 위/입력 아래의 세로 배치를 유지하라는 뜻으로 해석하지 않는다. 참조의 `Card Contents`·`Container`·`Title`·`body` 명칭으로 바꾸지 않는다. 기본 라벨 열160, 라벨↔입력 gap24, 라벨 상단 padding8, 오른쪽 입력 영역500을 사용한다. 따라서 라벨을 포함한 기본 가로행 폭은684다.
 - `InputField Box`는 사용자 정의 Auto Layout FRAME이다. 실제 InputField·SegmentedControl·BoxButton 인스턴스와 내부 Title·Input·Footer·Affix, 서체·토큰 바인딩은 유지하며 Detach하지 않는다.
-- 섹션 제목은 Box 앞 형제로 둔다. **개별 입력의 제목은 해당 입력 컴포넌트 자체의 Title을 사용한다.** 섹션 제목과 입력 제목을 혼동하지 않는다.
+- 섹션 제목은 기존 형제 계층에 따라 Box 앞에 유지한다. **개별 입력의 제목은 해당 입력 컴포넌트 자체의 Title을 사용한다.** 섹션 제목과 입력 제목을 혼동하지 않는다.
 
 #### 원본 제목 매핑과 컴포넌트 프로퍼티
 
 - **Table을 InputField Box로 바꿀 때 Table / Header의 항목명을 대응하는 입력·선택 컴포넌트의 Title에 일대일로 매핑한다.** 이름·이메일주소·휴대폰번호·칭찬직원·제목·내용·파일첨부(선택) 등 원문과 항목 순서를 그대로 보존한다. 같은 제목의 중복 여부만으로 항목을 합치지 않는다.
-- Figma 우측 프로퍼티에 해당하는 `hasTitle` BOOLEAN을 true로 설정한다. 확인된 InputField 속성은 `hasTitle#9060:7`, SegmentedControl 속성은 `hasTitle#853:0`이며 다른 원형·variant에서는 실제 노출 속성을 확인해 사용한다.
-- **hasTitle=true만 설정하고 기본 제목을 남기는 작업은 완료로 보지 않는다.** 내부 `Title / Element`의 실제 제목 문구가 원본 항목명인지 확인한다. TEXT 프로퍼티가 있으면 그 프로퍼티로 설정하고, 없으면 폰트를 로드한 뒤 기존 Title 텍스트만 변경한다. Title을 별도의 `Item / Slot`·`Item / Label`·Text로 바깥에 새로 만들지 않는다.
+- Figma 우측 프로퍼티에 해당하는 `hasTitle` BOOLEAN으로 해당 가로 조합의 제목을 노출한다. 확인된 InputField 속성은 `hasTitle#9060:7`, SegmentedControl 속성은 `hasTitle#853:0`이며 다른 원형·variant에서는 실제 노출 속성을 확인해 사용한다.
+- **hasTitle=true만 설정하고 기본 제목을 남기는 작업은 완료로 보지 않는다.** 내부 `Title / Element`의 실제 제목 문구가 원본 항목명인지 확인한다. TEXT 프로퍼티가 있으면 그 프로퍼티로 설정하고, 없으면 폰트를 로드한 뒤 기존 Title 텍스트만 변경한다. Title을 별도의 `Item / Slot`·`Item / Label`·일반 Text로 다시 만들지 않는다. 가로 배치에는 실제 `Title / Element` 인스턴스를 재사용한다.
 - 입력값·placeholder·설명·Footer·체크박스·세그먼트 선택·disabled/entered/error 등 기존 상태를 보존한다. 컴포넌트 Reset, 기본 인스턴스 교체, variant 초기화로 콘텐츠나 상태를 잃지 않는다. `(선택)`도 원문대로 매핑하고 optional·tooltip 기본값으로 원문에 없던 표시를 추가하지 않는다.
 - 휴대폰번호처럼 SegmentedControl과 InputField를 결합한 항목은 제목을 담당하는 컴포넌트의 native Title에 매핑한다. 현재 조합은 SegmentedControl의 Title에 휴대폰번호를 표시하고 하위 연락처 InputField에는 같은 제목을 중복하지 않는다.
+- **원형의 가로 배치 오버라이드가 저장되지 않으면:** 원본 InputField·SegmentedControl을 Detach하거나 라이브러리 원형을 수정하지 않는다. 실제 `Title / Element`와 기존 입력 인스턴스를 재사용한 로컬 가로 조합 컴포넌트를 만들고 `hasTitle` BOOLEAN을 조합 컴포넌트 우측 프로퍼티에 노출한다. 제목은 이 조합 안에 둔다. 내부 원형의 중복 Title만 숨기고 입력·Footer·선택·disabled 상태는 유지한다. 겉 레이어 이름은 기존 InputField 또는 SegmentedControl을 유지한다. 새 Item 라벨을 입력 밖에 따로 늘어놓는 방식은 사용하지 않는다.
 - 이전 Table / Header에서 가져온 별도 제목 Item과 그 배치 전용 래퍼는 매핑 검증 후 제거한다. 원본과 변경 후의 제목·값·안내·선택 상태를 항목별로 대조한다.
 
 #### 구조·표면·간격
 
 ```text
 Title / InputField Box                  V / Fill W·Hug H / gap24
-├─ Title / Headline                     실제 인스턴스 / 섹션 제목
-└─ InputField Box                       FRAME / V / Fill W·Hug H
-   └─ InputField Group                  V / Fill W·Hug H / padding0 / gap24
-      ├─ InputField                     Fixed W500·Hug H / hasTitle=true
-      │  ├─ Title / Element             컴포넌트 내부 / 원본 항목명
-      │  └─ Item / Input                실제 입력·선택 구성 유지
-      ├─ SegmentedControl / InputField  Fixed W500·Hug H
-      │  ├─ SegmentedControl            자체 Title 사용
-      │  └─ InputField                  원본 입력·Footer 유지
-      └─ InputField / BoxButton         전체 Fixed W500·Hug H
-         ├─ InputField                  Fill W·Hug H / 자체 Title·Footer
-         └─ Button Area                 Hug W·Hug H
-            └─ BoxButton               실제 인스턴스 / Hug W
+├─ Title / Headline                     기존 섹션 제목 인스턴스
+└─ InputField Box                       V / Fill W·Hug H / padding32
+   └─ InputField Group                  V / Fill W·Hug H / gap24
+      ├─ InputField                     H / 기본 행684 / hasTitle 노출
+      │  ├─ Title / Element             라벨 열160 / paddingTop8
+      │  │  └─ Title / Element          실제 제목 인스턴스 재사용
+      │  └─ InputField                  오른쪽500 / 원형 및 Footer 유지
+      ├─ SegmentedControl / InputField  V / 행684 / 내부 gap8
+      │  ├─ SegmentedControl            H / 라벨160 + gap24 + 선택 영역500
+      │  └─ InputField                  오른쪽500 / 입력·Footer 시작선 맞춤
+      └─ InputField / BoxButton         H / 행684 / 내부 gap8
+         ├─ InputField                  H / 라벨160 + gap24 + 입력 Fill
+         └─ Button Area                 Hug / 실제 입력 컨트롤 상단 정렬
+            └─ BoxButton               실제 인스턴스 / Hug
 ```
 
 - **기본 Box:** V Auto Layout, Fill W·Hug H, padding 사방32, radius12, 안쪽 테두리1. 배경은 `surface/neutral/quaternary-muted`(확인한 밝은 모드에서 흰색), 테두리는 `border/neutral/secondary-muted`를 바인딩한다. 기존 기본값 `fills=[]`는 이 입력 폼의 기본 표면에 적용하지 않는다. Box가 단일 InputField Group만 감싸면 자체 gap0이며, 내부 항목의 간격은 Group에서 관리한다. 검증된 KBDS 변수 바인딩과 테두리 포함 레이아웃을 유지하며 테두리를 padding에 중복 가산하지 않는다.
@@ -194,21 +196,21 @@ Title / InputField Box                  V / Fill W·Hug H / gap24
 
 변수 이름보다 실제 key·값·모드 바인딩을 확인한다. 위 key는 재사용 가능한 변수 key이며 파일 종속 node ID가 아니다.
 
-#### 항목 폭500: 단독 입력과 버튼 결합 입력의 구분
+#### 오른쪽 입력 영역500: 라벨 열과 구분
 
-- **InputField Box 내부의 단독 InputField·선택 항목은 Width500 고정, Height Hug로 설정한다.** 입력 컨트롤 내부의 하위 필드는 원형의 Fill/Hug·고정 정책을 유지하며 이메일의 로컬/도메인 같은 내부 조각을 각각500으로 만들지 않는다.
-- **InputField / BoxButton 등 입력과 외부 버튼이 한 행인 경우에는 버튼·gap을 포함한 조합 전체 폭을500으로 고정한다.** 내부 InputField는 Fill, 버튼 또는 Button Area는 Hug로 설정한다. 입력칸 자체를500으로 고정한 뒤 버튼을 더해 전체가587 등으로 늘어나게 만들지 않는다.
+- **InputField Box 내부의 오른쪽 입력·선택 영역은 Width500 고정, Height Hug로 설정한다. 라벨 열160 + 간격24를 포함한 전체 행은684다.** 입력 컨트롤 내부의 하위 필드는 원형의 Fill/Hug·고정 정책을 유지하며 이메일의 로컬/도메인 같은 내부 조각을 각각500으로 만들지 않는다.
+- **InputField / BoxButton의 오른쪽 입력+버튼 영역을500으로 고정한다. 라벨160 + 라벨 간격24까지 포함한 외곽 행은684다.** 내부 InputField는 Fill, 버튼 또는 Button Area는 Hug로 설정한다. 입력칸 자체를500으로 고정한 뒤 버튼을 더해 전체가587 등으로 늘어나게 만들지 않는다.
 - 파일첨부 확인값은 **전체500 = 입력413 Fill + gap8 + 버튼79 Hug**다. 413·79는 현재 버튼 문구의 계산 결과이므로 입력폭413이나 버튼폭79를 전역 고정하지 않는다. 버튼 문구가 달라지면 입력이 남은 폭을 채운다.
-- 파일첨부처럼 InputField 자체 Title·Footer가 함께 있는 경우에도 이 컴포넌트 구조를 유지한다. Button Area를 통해 버튼과 **실제 입력 컨트롤의 상단**을 맞춘다. 현재 Title20 + gap8이므로 Button Area의 위 여백은28이고 버튼 높이는40이다. Title·Footer를 포함한 InputField 전체 높이93에 맞춰 버튼을 가운데 또는 맨 아래로 보내지 않는다. 위 여백은 현재 실제 Title 높이와 gap에서 계산한다.
-- 복수 외부 버튼도 버튼 그룹 Hug와 해당 그룹 내부 gap을 유지하면서 **입력+행 gap+버튼 그룹 전체500**을 적용한다. Box·Group의 Fill 폭과 실제 항목의500 기준을 구별한다.
+- 파일첨부의 Title은 왼쪽 열에 두고 오른쪽 입력과 버튼을 같은 상단에 맞춘다. 가로 배치에서는 Button Area 상단 padding0, 버튼 높이40이며 과거 세로 Title 기준의 paddingTop28을 적용하지 않는다. Footer·안내·글자 수는 오른쪽 입력 아래에 유지한다.
+- 복수 외부 버튼도 버튼 그룹 Hug와 해당 그룹 내부 gap을 유지하면서 **오른쪽 입력+행 gap+버튼 그룹 전체500**을 적용한다. Box·Group의 Fill 폭과 실제 항목의500 기준을 구별한다.
 - 이 폭 규칙은 InputField Box 안의 항목에 적용한다. 명시적으로 기획된 Table 셀·Popup 내부 입력·다른 조회 카드의 규격에 일괄 적용하지 않는다.
 
 #### 완료 검수
 
 - 사용자가 지정한 실제 Box 노드 안에서 원본 제목과 native Title의 일대일 매핑, hasTitle 값·제목 노출, 기본 제목 잔존 여부, 별도 제목 Item 제거를 확인한다.
 - 제목·입력값·placeholder·안내·Footer·체크/선택·disabled 등 콘텐츠와 상태를 변경 전후로 대조한다. hasTitle=true 확인만으로 원문 보존을 통과시키지 않는다.
-- 단독 항목500 fixed, 버튼 결합 행 전체500 fixed·입력 Fill·버튼 Hug를 **저장 후 실제 폭과 sizing**으로 확인한다. 변경 호출의 즉시 반환값만 보고 완료로 판단하지 않는다.
-- 기존 레이어 계층·명칭과 native Title 사용을 보존했는지 확인한다. Box padding32·radius12·inside stroke1·배경/테두리 토큰, 독립 항목·박스·제목 묶음 간격24 및 내부 조합 간격8을 구분해 검수한다.
+- 라벨160·간격24·오른쪽 입력500 및 전체 행684, 버튼 결합의 오른쪽 전체500·입력 Fill·버튼 Hug를 **저장 후 실제 폭과 sizing**으로 확인한다. 변경 호출의 즉시 반환값만 보고 완료로 판단하지 않는다.
+- 기존 역할·명칭, 실제 Title / Element 재사용과 조합의 hasTitle 노출을 확인한다. 저장 후 라벨과 입력이 실제 좌우 배치인지, 입력 시작선이 라벨 시작점에서184인지 확인한다. 컴포넌트가 다시 세로 배치로 복원됐으면 완료로 보고하지 않는다. Box padding32·radius12·inside stroke1·배경/테두리 토큰, 독립 항목·박스·제목 묶음 간격24 및 내부 조합 간격8을 구분해 검수한다.
 - Box 이름·Auto Layout·padding·서체·토큰과 화면의 잘림·겹침·버튼 정렬을 한 번 검수하고, 문제가 없으면 반복하지 않는다. 참조 화면 URL과 파일 종속 node ID는 이 MD에 추가하지 않는다.
 
 ### 3.1 화면의 기본 3단 구조
