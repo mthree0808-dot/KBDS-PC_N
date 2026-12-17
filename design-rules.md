@@ -41,6 +41,12 @@
 - 이때 TextList / Unordered, 마커, 마커용 왼쪽 padding을 추가하지 않는다. 일반 안내문은 KBFG Text의 해당 본문 스타일과 LEFT 정렬을 유지하고 줄바꿈에 맞춰 Hug로 계산한다.
 - 이 규칙은 안내 박스에서 단일 안내 문장을 표현할 때 적용한다. 여러 항목인 경우 기존 TextList Group과 항목 gap4 규칙을 따른다. 약관의 필수 마커 등 의미가 있는 다른 컴포넌트 구조를 일괄 제거하지 않는다.
 
+### 2.3 부분 강조 문구의 변수 바인딩
+
+- 문장 안에서 금액·기한·핵심 문구만 강조할 때는 편집 전 원문과 강조 범위를 확인한다. 범위별 색상·굵기 바인딩과 주변 본문 바인딩을 읽고, 문구나 서체를 바꾼 뒤 최종 문자열에서 같은 의미의 범위를 다시 찾는다.
+- 강조 범위에 지정된 서체 굵기 변수와 의미에 맞는 색상 변수를 각각 적용한다. KBFG Text Bold를 사용하는 범위는 `font-weight/bold`를 연결한다. `setRangeFontName` 등으로 서체를 바꿨다면 마지막에 `setRangeBoundVariable`로 `fontWeight`를 다시 바인딩한다. 색상 변수는 `setBoundVariableForPaint`가 반환한 페인트를 `setRangeFills`로 해당 범위에 적용한다.
+- 저장된 텍스트의 강조 범위에서 `getRangeBoundVariable`로 굵기 변수, `getRangeFills`의 `boundVariables.color`로 색상 변수를 확인한다. 강조 범위 앞뒤의 문구와 바인딩도 기존 상태와 대조한다.
+
 ## 3. 화면 레이아웃 및 영역 규격
 
 - **추가 조합 간격:** 최하단 CTA↔Accordion은 48px (`spacing/7xl`). 계좌 Accordion은 `variant=boxData`, 슬롯 내부 Container 간격32px, Title / Section↔다음 콘텐츠16px을 적용합니다. Title / Page 아래 Infobox / Solid↔박스 UI와 ConsentGroup 상호 간격은20px입니다. 상세는 P12~P15를 따릅니다.
