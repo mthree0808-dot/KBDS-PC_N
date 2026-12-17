@@ -150,7 +150,7 @@ Breadcrumbs는 아래의 **화면 전체 폭 배경 영역 → 중앙 고정 폭
 - 신규 입력·선택 섹션과 기존 화면의 폼 래퍼를 전환할 때는 KBDS PC `Container` 인스턴스 하나로 섹션 하나를 감싼다. 기존 `InputField Box` 사용자 정의 프레임 규칙은 이 기준으로 대체한다. 실제 `InputField`·`SegmentedControl`·선택 카드 등 내용은 컴포넌트 인스턴스를 유지한다.
 - `Container`는 `radius=12` (컴포넌트 키 `0f04913cd6ab4ed79f1a22b2f7d0b7db56a3a63f`), 세로 Auto Layout, Fill W·Hug H다. `Shadow: on=false`, `Surface: color=white`, `Border: color=gray`, `Padding: left-right=32, top-bottom=32`를 사용한다. 입력 영역은 `Padding > Slot`에 넣는다. `Surface`와 `Border`는 인스턴스 내부 설정으로 관리한다. 업무별 표면 예외는 해당 패턴을 따른다.
 - 안쪽 테두리 두께는 내부 `Border`의 네 면 모두 `stroke/md` 1px에 바인딩하고, 테두리 색상은 `border/neutral/secondary-muted`를 유지한다. 테두리는 내부 `Border`에서 오버레이로 표시되며 콘텐츠의 padding32 계산에 포함하지 않는다. 사방 padding32는 `Padding`의 `spacing/5xl`로 관리한다.
-- `Padding > Slot` 사이 간격은 24px (`spacing/3xl`)이다. 별도 행 라벨 없이 세로로 쌓는 폼은 Slot에 `InputField Group`을 넣고 항목 사이를 16px (`spacing/xl`)로 설정한다. 개별 입력 및 입력 조합은 폭500px을 적용한다. 행 라벨이 있는 2열 폼은 아래의 실제 Grid `Body`를 사용한다.
+- `Padding > Slot`의 직속 자식 사이 간격은 24px (`spacing/3xl`)이다. 별도 행 라벨 없이 세로로 쌓는 폼은 Slot에 `InputField Group`을 넣고 항목 사이를 16px (`spacing/xl`)로 설정한다. 개별 입력 및 입력 조합은 폭500px을 적용한다. 행 라벨이 있는 2열 폼은 아래의 실제 Grid `Body`를 사용한다.
 
 #### 기본형 본문 구조와 섹션 간격
 
@@ -2421,7 +2421,7 @@ Padding > Slot                       KBDS Container 내부 / V gap24 / Fill W·H
 - 입력+빠른 선택 버튼 그룹의 **조합 전체 폭500 고정**, 입력은 Fill, 버튼 그룹은 Hug이며 Box 전체 Fill과 구별한다. 직접 입력과 빠른 선택은 같은 가로 행에 두고 사이 gap**8**, 아래쪽 정렬(counter MAX)한다. Title을 노출하는 다른 변형에서도 컨트롤 하단을 맞춘다.
 - 빠른 선택은 실제 BoxButton secondary/small, H gap**4**, 높이40, 각 버튼 폭Hug다. 원본6/12/24/36개월과 버튼58/67/67/67폭은 현재 문구의 결과이며 기간 옵션·허용 범위는 기획을 따른다.
 - 원본 입력 행400 +8 +271 =679는 과거 실측이다. 신규 제작은 전체500 = 입력 Fill +gap8 +버튼 그룹 Hug로 구성한다. 전체 InputField Group은 Hug이며 Box의 남는 오른쪽 공간을 채우도록 임의로 버튼을 확대하지 않는다.
-- InputField Group의 V gap24는 여러 독립 입력 행을 넣을 때의 관계이며 3.0.4를 따른다. 원본은 자식 가로행 하나여서 추가 시각 간격이 없다. 단일 필드만 구성하는 다른 화면은 기존 단일 항목 래퍼 명명 규칙도 함께 따른다.
+- P25에서 여러 빠른 선택 입력 조합을 묶을 때는 `InputField Group`에 V gap24를 적용한다. 원본은 자식 가로행 하나여서 추가 시각 간격이 없다. 단일 필드만 구성하는 다른 화면은 기존 단일 항목 래퍼 명명 규칙도 함께 따른다.
 
 #### 간격·크기와 적응
 
