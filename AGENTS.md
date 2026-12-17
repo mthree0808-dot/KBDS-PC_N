@@ -30,7 +30,7 @@
 
 ## 4. 검수는 제작과 함께 한 번 실행
 - 제작 호출에서 생성·변경 node ID, 필수 구조·크기·선택 상태·서체 검증 결과를 반환한다. 별도 동일 구조 조회를 중복하지 않는다.
-- 입력 폼은 3.0.4를 따른다. `InputField Box` 하나가 섹션 하나를 감싸는지 확인한다. 본문의 제목·입력 폼·CTA 사이는 48px, `InputField Box Group` 내부의 박스 사이는 24px이다. `Title / StepIndicator`와 하단 `ButtonGroup`의 래퍼 패딩은 0px로 둔다. `InputField Box` 내부의 `Title`에 섹션 제목·안내를 배치하고 그 아래에 실제 Grid `Body`를 둔다. 왼쪽 160px 고정, 오른쪽 1fr, 행 Hug, 행·열 간격 24px, Box 패딩 32px을 저장 후 확인한다.
+- 입력 폼은 3.0.4를 따른다. 기본형은 `InputField Box` 안에 `Title / Section`을 배치하고 Grid `Body`와 24px 간격을 둔다. `Title / Contents` 옆에 `Process`가 노출되는 집중형은 `Title / InputField Box`에서 외부 `Title / Headline`과 박스를 20px 간격의 형제로 배치한다. 집중형 선택 카드 사이 간격은 16px이다. 본문 섹션 사이 48px과 Box 패딩 32px을 확인한다. 기본형의 연속 박스 사이는 24px, `Title / StepIndicator`와 하단 `ButtonGroup`의 래퍼 패딩은 0px이다. Grid는 왼쪽 160px 고정, 오른쪽 1fr, 행 Hug, 행·열 간격 24px을 확인한다.
 - 같은 행의 왼쪽 `Title / Element`에 원본 항목명을 매핑하고 오른쪽 입력의 `hasTitle`은 끈다. 오른쪽 `Body` 안의 입력 또는 입력+버튼 조합 폭500, 내부 gap8, 입력 원문과 상태, 서체·토큰을 확인한다.
 - 완료 화면의 항목·값 결과는 P05의 `DataList Groups`를 확인한다. 섹션 간격 48px, 박스 padding32, 행 간격12, 값 우측 정렬과 마지막 행 구분선 숨김을 저장 후 확인한다.
 - 제작 후 전체 화면 캡처로 잘림·겹침·기본 문구·정렬을 한 차례 확인한다. 구조·서체 확인과 화면 검수를 모두 수행한다.
