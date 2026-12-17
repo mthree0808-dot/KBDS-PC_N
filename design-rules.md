@@ -141,10 +141,13 @@ Breadcrumbs는 아래의 **화면 전체 폭 배경 영역 → 중앙 고정 폭
 
 ### 3.0.4 입력 폼의 공통 래퍼: InputField Box와 Grid
 
-- 입력 섹션 하나를 `InputField Box` 하나로 구성한다. 폼 박스가 연속되면 원래 순서대로 `InputField Box Group`에 넣고, 하나만 있으면 `Container 2` 등 본문 래퍼에 바로 둔다. `Title / StepIndicator`에는 페이지 제목과 실제 단계 표시기를 배치한다. `InputField Box`는 세로 Auto Layout, Fill W·Hug H, 사방 padding32, radius12, 안쪽 테두리1이다. `surface/neutral/quaternary-muted` 배경과 `border/neutral/secondary-muted` 테두리를 바인딩하고 테두리를 레이아웃에 포함한다.
-- 섹션 제목이나 안내문이 있는 폼은 `InputField Box`의 첫 자식에 `Title` 프레임을 둔다. 실제 `Title / Section` 인스턴스와 기존 제목·안내 문구를 사용한다. `Title` 프레임은 Fill W·Hug H, padding0이며 `Title / Section` 슬롯 안의 제목과 설명 간격은 8px이다. 제목 묶음 아래 24px에 입력 Grid `Body`를 둔다.
+- 입력·선택 섹션 하나를 `InputField Box` 하나로 구성한다. 박스는 세로 Auto Layout, Fill W·Hug H, 사방 padding32, radius12, 안쪽 테두리1을 사용한다. `border/neutral/secondary-muted`를 바인딩하고 테두리를 레이아웃에 포함한다. 기본형의 박스 배경에는 `surface/neutral/quaternary-muted`를 바인딩한다.
+- 본문 `Title / Contents`와 우측 `Process`가 같은 가로 Auto Layout에서 형제로 노출되면 집중형의 제목 배치를 적용한다. 일반 입력 흐름은 기본형의 제목 배치를 따른다.
 
-#### 본문 구조와 섹션 간격
+#### 기본형 본문 구조와 섹션 간격
+
+- 섹션 제목이나 안내문이 있으면 `InputField Box`의 첫 자식에 `Title` 프레임을 두고 실제 `Title / Section` 인스턴스에 원문을 담는다. `Title`은 Fill W·Hug H, padding0이다. 제목과 설명 사이 간격은 인스턴스 슬롯에서 8px, 제목 묶음과 입력 Grid `Body` 사이는 박스의 Auto Layout에서 24px로 설정한다.
+- 폼 박스가 연속되면 원래 순서대로 `InputField Box Group`에 넣고, 하나만 있으면 본문 래퍼에 바로 둔다. `Title / StepIndicator`에는 페이지 제목과 가로 단계 표시기를 배치한다.
 
 ```text
 Container 2                     V / Fill W·Hug H / gap48 (spacing/7xl)
@@ -158,6 +161,24 @@ Container 2                     V / Fill W·Hug H / gap48 (spacing/7xl)
 
 - 상단 제목과 입력 폼 사이, 입력 폼과 하단 CTA 사이의 간격은 각각 48px이다. 본문 세로 Auto Layout의 `itemSpacing`에 `spacing/7xl`을 바인딩한다. 폼 박스 사이의 24px은 `InputField Box Group`의 `itemSpacing`에 `spacing/3xl`을 바인딩한다.
 - 상단 `Title / StepIndicator`와 하단 `ButtonGroup` 래퍼의 패딩은 사방 0px로 둔다. 섹션 간격을 확보하려고 제목 아래나 버튼 위에 패딩을 추가하지 않는다.
+
+#### 집중형 본문 구조와 섹션 간격
+
+```text
+Container 1                     H / gap32 (spacing/5xl) / 위쪽 정렬
+├─ Title / Contents             V / Fill W·Hug H / padding0 / gap48 (spacing/7xl)
+│  ├─ Title                     페이지 제목 영역
+│  ├─ Infobox / FullWidth       안내가 있을 때
+│  └─ Title / InputField Box    V / Fill W·Hug H / padding0 / gap20 (spacing/2xl)
+│     ├─ Title / Headline       실제 인스턴스 / Fill W·Hug H / KBFG Text Bold20/28
+│     └─ InputField Box          V / Fill W·Hug H / padding32 / radius12 / 안쪽 테두리1
+│        └─ Card Group          선택 카드가 있는 경우 / V / Fill W·Hug H / padding0 / gap16 (spacing/xl)
+│           └─ Card / Surface   항목마다 KBDS 선택형 인스턴스 / Fill W·Hug H
+└─ Process                      우측 단계 패널 / Hug H / StepIndicator / Vertical
+```
+
+- `Title / InputField Box` 안에서 섹션 제목과 박스를 형제로 배치한다. 제목은 박스 바깥 위에 놓고 20px 간격은 래퍼의 `itemSpacing`으로 설정한다. `Title / Contents`에서 제목·안내·선택·약관 등 섹션 사이 간격은 48px이다. `Process`는 본문과 나란히 위쪽 정렬하고 단계별 인스턴스는 P04를 따른다.
+- 선택 카드 구성의 `InputField Box`는 배경 채움 없이 테두리를 적용한다. 내부의 `Card Group`에는 카드 본문을 넣고 16px 간격으로 배치한다. 카드별 선택 상태와 라디오 표시는 KBDS 인스턴스 속성으로 제어한다. 입력 섹션에는 실제 KBDS `InputField`를 사용하고, 항목 구성에 따라 필요한 입력 그룹이나 Grid를 박스 안에 둔다.
 
 #### Grid 구조와 셀 구성
 
@@ -186,7 +207,7 @@ InputField Box                   V / Fill W·Hug H / padding32 / gap24
 
 #### 서체와 표면
 
-- 섹션 제목은 `Title / Section`의 KBFG Text Bold18/25, 설명은 KBFG Text Light14/20, 항목 제목은 `Title / Element`의 KBFG Text Bold14/20을 사용한다. 숫자는 공통 Pretendard 규칙을 따른다. 한 줄 입력의 기본 높이40과 네이티브 상태별 토큰을 유지한다. P10의 명시적 표면 예외는 해당 패턴을 따른다.
+- 기본형 섹션 제목은 `Title / Section`의 KBFG Text Bold18/25, 집중형 섹션 제목은 `Title / Headline`의 KBFG Text Bold20/28을 사용한다. 기본형 섹션 설명은 KBFG Text Light14/20, Grid 항목 제목은 `Title / Element`의 KBFG Text Bold14/20을 사용한다. 숫자는 공통 Pretendard 규칙을 따른다. 한 줄 입력의 기본 높이40과 네이티브 상태별 토큰을 유지한다. P10의 명시적 표면 예외는 해당 패턴을 따른다.
 
 #### 확인한 입력 폼 스타일 토큰
 
@@ -205,9 +226,10 @@ InputField Box                   V / Fill W·Hug H / padding32 / gap24
 
 #### 완료 검수
 
-- 본문의 제목·입력 폼·CTA 사이 간격이 48px이고 상단 `Title / StepIndicator`와 하단 `ButtonGroup`의 패딩이 0px인지 확인한다. 박스가 연속되면 `InputField Box Group` 내부에서 24px 간격을 확인한다. 섹션 제목과 Grid는 각각 `Title`과 `Body`로 각 `InputField Box` 바로 아래에 있는지 확인한다.
+- 기본형은 본문의 제목·입력 폼·CTA 사이 48px, 상단 `Title / StepIndicator`와 하단 `ButtonGroup`의 패딩 0px, 연속 박스 사이 24px을 확인한다. 박스 안에 `Title`과 `Body`가 함께 있으면 제목과 Grid 사이 24px을 확인한다.
+- 집중형은 `Title / Contents`와 `Process`의 형제 배치, 섹션 간격 48px, `Title / InputField Box`의 바깥 제목과 박스 사이 20px, 선택 카드 그룹 간격 16px을 확인한다.
 - 저장 후 `Body`가 `GRID`이며 트랙이 160px 고정 + 1fr, 행 높이가 Hug, 행·열 간격이 각각 24px인지 확인한다. 같은 행의 `Title`과 `Body`가 서로 다른 열에 있고, 왼쪽 제목과 오른쪽 컨트롤이 중복 없이 노출되는지 확인한다.
-- 제목·안내문이 있는 경우 Box 내부의 `Title`과 Grid 간격24를 확인한다. 입력 영역500, 입력+버튼 조합 전체500, 제목 및 입력 상태 보존, 토큰·서체·화면의 잘림과 겹침을 확인한다. 참조 URL과 파일 종속 노드 ID는 MD에 기록하지 않는다.
+- Grid에서 입력 영역500과 입력+버튼 조합 전체500을 확인한다. 제목 및 입력 상태 보존, 토큰·서체·화면의 잘림과 겹침을 확인한다. 참조 URL과 파일 종속 노드 ID는 MD에 기록하지 않는다.
 
 ### 3.1 화면의 기본 3단 구조
 일반 화면은 최상위에서 다음 3개 기본 영역 프레임으로 분할합니다. (Popup 컴포넌트 내부 영역명은 대소문자를 구분하여 `Header`, `Body`, `Footer` 사용)
@@ -660,6 +682,10 @@ Title / Table                       V / gap 20
 - **해당 UI를 사용하는 특정 입력 프로세스에서는 `StepIndicator / Vertical` 진행 단계 패널을 BODY 내부의 오른쪽 열에 배치한다.** 헤더의 가로 단계 표시와 구별한다.
 - 패널은 BODY의 자식으로 본문과 가로 Auto Layout에 참여한다. 원본은 `layoutPositioning=AUTO`이며 절대 좌표로 띄운 오버레이가 아니다. 스크롤 고정/sticky 여부는 확인되지 않았으므로 이 기록만으로 고정 동작을 추가하지 않는다.
 - BODY·패널 구조·서체를 Plugin API로 확인하고 BODY 스크린샷과 대조했다. Figma 원본은 수정하지 않았다.
+
+#### `Title / Contents`와 `Process`가 나란한 집중형
+
+- 두 영역은 가로 Auto Layout `Container 1`의 형제로 위쪽 정렬한다. `Title / Contents`는 Fill W·Hug H, `Process`는 해당 화면의 패널 폭을 사용한다. 영역 사이 간격은 32px이다. 본문 섹션의 제목은 3.0.4 집중형에 따라 `Title / InputField Box`에서 박스 위로 분리한다.
 
 #### BODY 3열 구조와 우측 배치
 
@@ -2335,7 +2361,7 @@ Table / Cell
 
 - 데이터 조회·입력은 기본적으로 Table을 사용한다. 다만 **입력별 라벨·항목명이 기획에 명확하게 제시되지 않아 라벨/값 2열을 구성하기 어려운 입력 묶음**은 이 패턴으로 구성한다.
 - 상위 섹션의 제목이나 안내 설명은 있어도 입력 자체에 대응하는 행 제목이 없을 수 있다. 테이블을 만들기 위해 임의의 Header 라벨을 발명하거나 섹션 제목을 중복해 넣지 않는다.
-- **`InputField Box` 내부에 `Title / Section`과 설명을 먼저 두고, 그 아래에 입력과 빠른 선택 버튼을 배치한다.** Box는 사용자 정의 Auto Layout FRAME이며 입력 컴포넌트 인스턴스를 유지한다.
+- 기본형은 **`InputField Box` 내부에 `Title / Section`과 설명을 먼저 두고, 그 아래에 입력과 빠른 선택 버튼을 배치한다.** `Title / Contents` 옆에 `Process`가 노출되는 집중형은 3.0.4의 외부 제목 구조를 적용한다. Box는 사용자 정의 Auto Layout FRAME이며 입력 컴포넌트 인스턴스를 유지한다.
 - Box는 padding 사방32·radius12·안쪽 테두리1 및 3.0.4의 배경·테두리 변수 바인딩을 사용한다. 입력 폼을 감싸기 위해 Card / Surface로 전환하지 않는다.
 
 #### 구조와 컴포넌트 조합
