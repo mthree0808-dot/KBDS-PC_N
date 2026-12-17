@@ -137,7 +137,7 @@ Breadcrumbs는 아래의 **화면 전체 폭 배경 영역 → 중앙 고정 폭
 
 ### 3.0.3 와이어프레임의 입력·데이터 영역을 테이블로 변환 (2026-11-11 사용자 확정)
 
-- **테이블 기본 규칙의 명시적 예외:** 개별 입력에 대응하는 행 라벨·항목 제목이 기획에 명확하지 않아 라벨/값 열 구성이 부자연스러운 경우, 억지로 Table Header를 만들지 않고 P25의 `섹션 제목·설명 + InputField Box 내부 입력 조합`을 사용한다. 상위 섹션 제목이 있다는 이유만으로 입력별 라벨도 있는 것으로 간주하지 않는다. 행 라벨이 명확한 일반 입력·데이터는 기존 Table 원칙을 유지한다.
+- **테이블 기본 규칙의 명시적 예외:** 개별 입력에 대응하는 행 라벨·항목 제목이 기획에 명확하지 않아 라벨/값 열 구성이 부자연스러운 경우, 억지로 Table Header를 만들지 않고 P25의 `섹션 제목·설명 + Container 내부 입력 조합`을 사용한다. 상위 섹션 제목이 있다는 이유만으로 입력별 라벨도 있는 것으로 간주하지 않는다. 행 라벨이 명확한 일반 입력·데이터는 기존 Table 원칙을 유지한다.
 
 - **와이어프레임에서 박스·카드 형태로 표현되더라도 입력 폼과 입력된 데이터가 노출되는 영역은 기본적으로 `Title / Section + Table` 형식으로 제작한다.** 기획상의 필드·값·편집 가능 여부·선택 상태·액션은 보존하고 박스 외형을 그대로 복제하지 않는다.
 - 실제 `Table` Auto Layout을 Grid로 구성하고 라벨 열은 해당 표의 기준 고정 폭, 값·입력 영역은 Fill을 적용한다. 입력 컨트롤은 실제 디자인 시스템 인스턴스로 셀 내부에 배치한다. 여러 입력값·버튼은 셀 안에서 Auto Layout으로 조합한다.
@@ -145,28 +145,27 @@ Breadcrumbs는 아래의 **화면 전체 폭 배경 영역 → 중앙 고정 폭
 - **고객정보수정 화면의 ‘기본정보’ 제목 밑 설명은 기본정보 테이블 하단의 `TextList / Unordered`로 배치한다.** Table↔설명16, 설명은 size14를 사용한다. 복수 설명은 실제 `TextList Group`으로 묶고 gap4를 적용한다.
 - 분할된 기획안이 하나의 화면을 뜻하면 정보 순서를 유지해 하나의 세로 화면으로 합친다. ‘이전에 이어서/다음에 이어서’와 같은 기획 문서 연결 표시는 실제 UI에 넣지 않는다.
 
-### 3.0.4 입력 폼의 공통 래퍼: InputField Box와 Grid
+### 3.0.4 입력 폼의 공통 래퍼 — Container와 Grid
 
-- 입력·선택 섹션 하나를 `InputField Box` 하나로 구성한다. 박스는 세로 Auto Layout, Fill W·Hug H, 사방 padding32, radius12, 안쪽 테두리1을 사용한다. `border/neutral/secondary-muted`를 바인딩하고 테두리를 레이아웃에 포함한다. 기본형의 박스 배경에는 `surface/neutral/quaternary-muted`를 바인딩한다.
-- 본문 `Title / Contents`와 우측 `Process`가 같은 가로 Auto Layout에서 형제로 노출되면 집중형의 제목 배치를 적용한다. 일반 입력 흐름은 기본형의 제목 배치를 따른다.
+- 신규 입력·선택 섹션과 기존 화면의 폼 래퍼를 전환할 때는 KBDS PC `Container` 인스턴스 하나로 섹션 하나를 감싼다. 기존 `InputField Box` 사용자 정의 프레임 규칙은 이 기준으로 대체한다. 실제 `InputField`·`SegmentedControl`·선택 카드 등 내용은 컴포넌트 인스턴스를 유지한다.
+- `Container`는 `radius=12` (컴포넌트 키 `0f04913cd6ab4ed79f1a22b2f7d0b7db56a3a63f`), 세로 Auto Layout, Fill W·Hug H다. `Shadow: on=false`, `Surface: color=white`, `Border: color=gray`, `Padding: left-right=32, top-bottom=32`를 사용한다. 입력 영역은 `Padding > Slot`에 넣는다. `Surface`와 `Border`는 인스턴스 내부 설정으로 관리한다. 업무별 표면 예외는 해당 패턴을 따른다.
+- 안쪽 테두리 두께는 내부 `Border`의 네 면 모두 `stroke/md` 1px에 바인딩하고, 테두리 색상은 `border/neutral/secondary-muted`를 유지한다. 테두리는 내부 `Border`에서 오버레이로 표시되며 콘텐츠의 padding32 계산에 포함하지 않는다. 사방 padding32는 `Padding`의 `spacing/5xl`로 관리한다.
+- `Padding > Slot` 사이 간격은 24px (`spacing/3xl`)이다. 별도 행 라벨 없이 세로로 쌓는 폼은 Slot에 `InputField Group`을 넣고 항목 사이를 16px (`spacing/xl`)로 설정한다. 개별 입력 및 입력 조합은 폭500px을 적용한다. 행 라벨이 있는 2열 폼은 아래의 실제 Grid `Body`를 사용한다.
 
 #### 기본형 본문 구조와 섹션 간격
-
-- 섹션 제목이나 안내문이 있으면 `InputField Box`의 첫 자식에 `Title` 프레임을 두고 실제 `Title / Section` 인스턴스에 원문을 담는다. `Title`은 Fill W·Hug H, padding0이다. 제목과 설명 사이 간격은 인스턴스 슬롯에서 8px, 제목 묶음과 입력 Grid `Body` 사이는 박스의 Auto Layout에서 24px로 설정한다.
-- 폼 박스가 연속되면 원래 순서대로 `InputField Box Group`에 넣고, 하나만 있으면 본문 래퍼에 바로 둔다. `Title / StepIndicator`에는 페이지 제목과 가로 단계 표시기를 배치한다.
 
 ```text
 Container 2                     V / Fill W·Hug H / gap48 (spacing/7xl)
 ├─ Title / StepIndicator        H / Fill W·Hug H / padding0
-├─ InputField Box Group         V / Fill W·Hug H / padding0 / gap24 (spacing/3xl)
-│  ├─ InputField Box            첫 번째 입력 섹션
-│  └─ InputField Box            다음 입력 섹션
+├─ Container Group              연속 섹션 / V / Fill W·Hug H / padding0 / gap24
+│  ├─ Container                 KBDS 인스턴스
+│  │  └─ Padding > Slot         Title / Section을 담는 Title, 입력 Grid Body
+│  └─ Container                 다음 섹션
 └─ ButtonGroup                  V / Fill W·Hug H / padding0 / 가운데 정렬
-   └─ ButtonGroup               실제 인스턴스
 ```
 
-- 상단 제목과 입력 폼 사이, 입력 폼과 하단 CTA 사이의 간격은 각각 48px이다. 본문 세로 Auto Layout의 `itemSpacing`에 `spacing/7xl`을 바인딩한다. 폼 박스 사이의 24px은 `InputField Box Group`의 `itemSpacing`에 `spacing/3xl`을 바인딩한다.
-- 상단 `Title / StepIndicator`와 하단 `ButtonGroup` 래퍼의 패딩은 사방 0px로 둔다. 섹션 간격을 확보하려고 제목 아래나 버튼 위에 패딩을 추가하지 않는다.
+- 기본형에서 섹션 제목·안내가 있으면 `Padding > Slot`의 첫 자식으로 `Title` 프레임을 두고 실제 `Title / Section`을 사용한다. `Title`은 Fill W·Hug H, padding0이다. 제목과 설명은 8px, 제목 묶음과 아래 Grid `Body`는 24px로 배치한다.
+- 폼 섹션 하나는 본문에 직접 배치하고, 연속된 섹션은 `Container Group`에 순서대로 배치한다. 상단 제목과 폼, 폼과 하단 CTA 사이는 본문 Auto Layout 간격 48px을 사용한다. `Title / StepIndicator`와 하단 `ButtonGroup` 래퍼의 패딩은 0px이다.
 
 #### 집중형 본문 구조와 섹션 간격
 
@@ -174,24 +173,22 @@ Container 2                     V / Fill W·Hug H / gap48 (spacing/7xl)
 Container 1                     H / gap32 (spacing/5xl) / 위쪽 정렬
 ├─ Title / Contents             V / Fill W·Hug H / padding0 / gap48 (spacing/7xl)
 │  ├─ Title                     페이지 제목 영역
-│  ├─ Infobox / FullWidth       안내가 있을 때
-│  └─ Title / InputField Box    V / Fill W·Hug H / padding0 / gap20 (spacing/2xl)
+│  └─ Title / Container         V / Fill W·Hug H / padding0 / gap20 (spacing/2xl)
 │     ├─ Title / Headline       실제 인스턴스 / Fill W·Hug H / KBFG Text Bold20/28
-│     └─ InputField Box          V / Fill W·Hug H / padding32 / radius12 / 안쪽 테두리1
-│        └─ Card Group          선택 카드가 있는 경우 / V / Fill W·Hug H / padding0 / gap16 (spacing/xl)
-│           └─ Card / Surface   항목마다 KBDS 선택형 인스턴스 / Fill W·Hug H
+│     └─ Container              KBDS 인스턴스 / radius=12 / Fill W·Hug H
+│        └─ Padding > Slot      사방 padding32는 Padding에서 적용
+│           └─ InputField Group 입력 항목 / V / Fill W·Hug H / gap16 (spacing/xl)
 └─ Process                      우측 단계 패널 / Hug H / StepIndicator / Vertical
 ```
 
-- `Title / InputField Box` 안에서 섹션 제목과 박스를 형제로 배치한다. 제목은 박스 바깥 위에 놓고 20px 간격은 래퍼의 `itemSpacing`으로 설정한다. `Title / Contents`에서 제목·안내·선택·약관 등 섹션 사이 간격은 48px이다. `Process`는 본문과 나란히 위쪽 정렬하고 단계별 인스턴스는 P04를 따른다.
-- 선택 카드 구성의 `InputField Box`는 배경 채움 없이 테두리를 적용한다. 내부의 `Card Group`에는 카드 본문을 넣고 16px 간격으로 배치한다. 카드별 선택 상태와 라디오 표시는 KBDS 인스턴스 속성으로 제어한다. 입력 섹션에는 실제 KBDS `InputField`를 사용하고, 항목 구성에 따라 필요한 입력 그룹이나 Grid를 박스 안에 둔다.
-
+- `Title / Contents` 옆에 `Process`가 보이면 `Title / Headline`과 `Container`를 같은 섹션의 형제로 배치한다. 앞으로 생성하거나 전환하는 두 요소의 래퍼는 `Title / Container`로 명명한다. 제목과 `Container` 사이는 래퍼 Auto Layout에서 20px, 본문 섹션 사이는 48px로 둔다. 우측 단계 패널은 위쪽 정렬하고 P04를 따른다.
+- 선택 카드가 있는 섹션은 Slot에 `Card Group`을 넣어 16px 간격으로 배치한다. 카드별 선택 상태와 라디오 표시는 KBDS 인스턴스 속성으로 제어한다.
 - 집중형에서 항목과 값을 확인하는 정보 박스는 P05의 `Title / DataList Groups`와 `Data Block` 구조를 따른다.
 
 #### Grid 구조와 셀 구성
 
 ```text
-InputField Box                   V / Fill W·Hug H / padding32 / gap24
+Padding > Slot                  Container 내부 / V / Fill W·Hug H / gap24
 ├─ Title                        V / Fill W·Hug H / padding0 / gap0 / 섹션 제목이 있을 때
 │  └─ Title / Section           실제 인스턴스 / 슬롯 내부 gap8
 └─ Body                         GRID / Fill W·Hug H / padding0 / 행·열 gap24
@@ -223,19 +220,19 @@ InputField Box                   V / Fill W·Hug H / padding32 / gap24
 |---|---|---|
 | 본문에서 제목·입력 폼·CTA 사이 간격 | `spacing/7xl` / 48 | `0828de47528b32f0cd679d06a75e61169b841246` |
 | 폼 박스 사이, Box 내부 제목·입력 사이, Grid 행·열 간격 | `spacing/3xl` / 24 | `66fd0b70f3b70ba3c427cc46afb3ea70baf7680e` |
-| Box 안쪽 여백 | `spacing/5xl` / 32 | `403b2e3136ffc6d8206f6e63e2f62f235a5d3ae8` |
+| Container 내부 Padding | `spacing/5xl` / 32 | `403b2e3136ffc6d8206f6e63e2f62f235a5d3ae8` |
 | 라벨 상단 여백, 내부 입력·버튼 간격 | `spacing/md` / 8 | `2277b8d1df86cdf8204cdac92209643941df242f` |
-| Box 라운드 | `radius/md` / 12 | `16da1cc97c57d6761a55ddc78acdbee223f04119` |
-| Box 안쪽 테두리 두께 | `stroke/md` / 1 | `1299efbe639a84b71e23f7bdef96e02c9fb80176` |
-| Box 배경 | `surface/neutral/quaternary-muted` / 밝은 모드 흰색 | `17f1d5c43fa25e1bdd6bffde1ae45e66dd0649b7` |
-| Box 테두리 색 | `border/neutral/secondary-muted` | `b7d97fe994ce50583baebda8b3b90b2f51b5ed6a` |
+| Container 라운드 | `radius/md` / 12 | `16da1cc97c57d6761a55ddc78acdbee223f04119` |
+| Container 내부 Border의 네 면 두께 | `stroke/md` / 1 | `74a325f74c4c0478bb096db37a311858ac4c6b7e` |
+| Container 내부 Surface 배경 | `surface/neutral/quaternary-muted` / 밝은 모드 흰색 | `17f1d5c43fa25e1bdd6bffde1ae45e66dd0649b7` |
+| Container 내부 Border 색 | `border/neutral/secondary-muted` | `b7d97fe994ce50583baebda8b3b90b2f51b5ed6a` |
 
 변수 이름보다 실제 key·값·모드 바인딩을 확인한다. 위 key는 재사용 가능한 변수 key이며 파일 종속 node ID가 아니다.
 
 #### 완료 검수
 
-- 기본형은 본문의 제목·입력 폼·CTA 사이 48px, 상단 `Title / StepIndicator`와 하단 `ButtonGroup`의 패딩 0px, 연속 박스 사이 24px을 확인한다. 박스 안에 `Title`과 `Body`가 함께 있으면 제목과 Grid 사이 24px을 확인한다.
-- 집중형은 `Title / Contents`와 `Process`의 형제 배치, 섹션 간격 48px, `Title / InputField Box`의 바깥 제목과 박스 사이 20px, 선택 카드 그룹 간격 16px을 확인한다.
+- `Container`가 실제 KBDS 인스턴스인지, 내용이 `Padding > Slot`에 있는지 확인한다. 저장 후 내부 `Border` 네 면의 1px 변수 연결과 padding32를 확인한다.
+- 기본형은 본문의 제목·입력 폼·CTA 사이 48px, 연속 섹션 사이 24px, 슬롯 내부 제목과 Grid 사이 24px을 확인한다. 집중형은 `Title / Contents`와 `Process`의 형제 배치와 외부 제목·`Container` 사이 20px, 내부 입력·선택 카드 간격 16px을 확인한다.
 - 저장 후 `Body`가 `GRID`이며 트랙이 160px 고정 + 1fr, 행 높이가 Hug, 행·열 간격이 각각 24px인지 확인한다. 같은 행의 `Title`과 `Body`가 서로 다른 열에 있고, 왼쪽 제목과 오른쪽 컨트롤이 중복 없이 노출되는지 확인한다.
 - Grid에서 입력 영역500과 입력+버튼 조합 전체500을 확인한다. 제목 및 입력 상태 보존, 토큰·서체·화면의 잘림과 겹침을 확인한다. 참조 URL과 파일 종속 노드 ID는 MD에 기록하지 않는다.
 
@@ -283,7 +280,7 @@ InputField Box                   V / Fill W·Hug H / padding32 / gap24
 ├─ InputField
 ├─ InputField
 └─ InputField
-그룹 명칭 예시:Text GroupTextList Group (기본 gap: 4px / spacing/xs)InputField GroupDataList Group (기본 gap: 12px)Card Group (기본 gap: 12px)Data Block Group (기본 gap: 12px)Text Box Group (기본 gap: 12px)Accordion GroupRadio GroupCheckbox Group12.5 단일 항목의 래퍼입력 폼의 박스 래퍼는 단일 항목이어도 3.0.4에 따라 InputField Box로 명명합니다. 그 밖에 단일 항목을 배치 목적으로 감싸는 경우 Group을 붙이지 않고 해당 컴포넌트 명칭을 그대로 사용합니다.PlaintextInputField Box (입력 폼 박스 Auto Layout 래퍼)
+그룹 명칭 예시:Text GroupTextList Group (기본 gap: 4px / spacing/xs)InputField GroupDataList Group (기본 gap: 12px)Card Group (기본 gap: 12px)Data Block Group (기본 gap: 12px)Text Box Group (기본 gap: 12px)Accordion GroupRadio GroupCheckbox Group12.5 단일 항목의 래퍼입력 폼은 단일 항목이어도 3.0.4에 따라 실제 KBDS Container 인스턴스로 감쌉니다. 그 밖에 단일 항목을 배치 목적으로 감싸는 경우 Group을 붙이지 않고 해당 컴포넌트 명칭을 그대로 사용합니다.PlaintextContainer (실제 KBDS 입력 폼 래퍼)
 └─ InputField (컴포넌트 인스턴스)
 12.6 서로 다른 두 요소의 결합 ([요소 1] / [요소 2])실제 구성 요소의 대표 명칭을 /로 연결합니다. 세부 유형(Title / Page, Title / Section)은 대표 명칭인 Title로 정리하며, Group이나 Button Area와 같은 역할 명칭은 보존합니다.자식 구성부모 레이어 이름Title / Page + InputFieldTitle / InputFieldTitle / Section + InputField GroupTitle / InputField GroupTitle / Section + List GroupTitle / List GroupTitle / Element + TextTitle / TextInputField Group + Button AreaInputField Group / Button AreaCard Group + Button AreaCard Group / Button AreaText + TextList GroupText / TextList Group12.7 여러 종류의 콘텐츠 결합 ([첫 요소] / Contents)서로 다른 3개 이상의 덩어리 또는 제목과 복합 본문을 묶을 때는 [첫 요소의 대표 명칭] / Contents로 명명합니다.PlaintextTitle / Contents
 ├─ Title / Page
@@ -693,7 +690,7 @@ Title / Table                       V / gap 20
 
 #### `Title / Contents`와 `Process`가 나란한 집중형
 
-- 두 영역은 가로 Auto Layout `Container 1`의 형제로 위쪽 정렬한다. `Title / Contents`는 Fill W·Hug H, `Process`는 해당 화면의 패널 폭을 사용한다. 영역 사이 간격은 32px이다. 본문 섹션의 제목은 3.0.4 집중형에 따라 `Title / InputField Box`에서 박스 위로 분리한다.
+- 두 영역은 가로 Auto Layout `Container 1`의 형제로 위쪽 정렬한다. `Title / Contents`는 Fill W·Hug H, `Process`는 해당 화면의 패널 폭을 사용한다. 영역 사이 간격은 32px이다. 본문 섹션의 제목은 3.0.4 집중형에 따라 `Title / Container`에서 `Container` 위에 배치한다.
 
 #### BODY 3열 구조와 우측 배치
 
@@ -1251,13 +1248,13 @@ Tab / Contents                         V / gap 20 / Fill W·Hug H
 
 ### P10. 목적에 맞게 감싼 단일 InputField의 명명과 배치
 
-- **최신 적용:** 항목명이 있는 InputField Box의 Grid 구조·제목 매핑·오른쪽 입력 영역500 기준은 3.0.4를 따른다. 아래 폭400은 과거 실측이다.
+- **최신 적용:** 항목명이 있는 폼의 Container·Grid 구조·제목 매핑·오른쪽 입력 영역500 기준은 3.0.4를 따른다. 아래 폭400은 과거 실측이다.
 
 - 원본 래퍼 `InputField box` / `88:25528` 안에 실제 `InputField` 인스턴스 `88:25529` 하나가 들어 있다.
-- **신규 생성 시 입력 폼의 박스 래퍼는 `InputField Box`로 명명한다 (3.0.4 우선).** 단일 항목이어도 동일하며 `InputField Group`으로 부르지 않는다. 아래 표면·배치 값은 이 muted 단일 선택 패턴의 별도 규격이다.
+- 신규 제작은 3.0.4의 실제 `Container` 인스턴스를 사용한다. 이 muted 단일 선택 패턴에는 아래에서 확인한 표면·간격을 해당 `Container`의 내부 설정으로 적용한다.
 
 ```text
-InputField Box                        사용자 정의 Auto Layout 래퍼
+Padding > Slot                        KBDS Container 내부에서 단일 입력을 배치하는 슬롯
 └─ InputField                         실제 컴포넌트 인스턴스
    └─ Item / Input
       └─ Item / FilledStyle
@@ -1461,7 +1458,7 @@ Accordion                            variant=boxData
 
 ### P13. 제목이 표시된 InputField 열거와 SegmentedControl / Contents
 
-- **InputField Box 내부에서는 3.0.4를 우선한다.** 단독 입력500 fixed, 입력+버튼 행 전체500 fixed·입력 Fill·버튼 Hug이며 아래400/570/580은 과거 실측이다. 항목명이 있는 입력은 Grid 왼쪽의 `Title / Element`에 원본 제목을 매핑하고 오른쪽 원형의 `hasTitle`을 끈다.
+- **Container의 입력 영역은 3.0.4를 따른다.** 단독 입력500 fixed, 입력+버튼 행 전체500 fixed·입력 Fill·버튼 Hug이며 아래400/570/580은 과거 실측이다. 항목명이 있는 입력은 Grid 왼쪽의 `Title / Element`에 원본 제목을 매핑하고 오른쪽 원형의 `hasTitle`을 끈다.
 
 #### 제목 노출 InputField Group
 
@@ -2390,7 +2387,7 @@ Table / Cell
 원본의 구조·상태·간격과 네 영역의 실제 캡처를 대조했다. 원본은 변경하지 않았으며 화면 링크는 기록하지 않는다.
 
 
-### P25. 명확한 행 라벨이 없는 입력: 제목·설명 + InputField Box
+### P25. 명확한 행 라벨이 없는 입력 — 제목·설명과 Container
 
 - **구조·제목 매핑·폭 및 최신 표면·간격·서체 기준은 3.0.4다.** 입력별 제목이 있는 폼은 3.0.4의 2열 Grid를 적용한다. 이 패턴의 라벨 없는 입력은 기획에 따라 단일 열로 구성한다.
 
@@ -2398,13 +2395,13 @@ Table / Cell
 
 - 데이터 조회·입력은 기본적으로 Table을 사용한다. 다만 **입력별 라벨·항목명이 기획에 명확하게 제시되지 않아 라벨/값 2열을 구성하기 어려운 입력 묶음**은 이 패턴으로 구성한다.
 - 상위 섹션의 제목이나 안내 설명은 있어도 입력 자체에 대응하는 행 제목이 없을 수 있다. 테이블을 만들기 위해 임의의 Header 라벨을 발명하거나 섹션 제목을 중복해 넣지 않는다.
-- 기본형은 **`InputField Box` 내부에 `Title / Section`과 설명을 먼저 두고, 그 아래에 입력과 빠른 선택 버튼을 배치한다.** `Title / Contents` 옆에 `Process`가 노출되는 집중형은 3.0.4의 외부 제목 구조를 적용한다. Box는 사용자 정의 Auto Layout FRAME이며 입력 컴포넌트 인스턴스를 유지한다.
-- Box는 padding 사방32·radius12·안쪽 테두리1 및 3.0.4의 배경·테두리 변수 바인딩을 사용한다. 입력 폼을 감싸기 위해 Card / Surface로 전환하지 않는다.
+- 기본형은 `Container > Padding > Slot` 안에 `Title / Section`과 설명을 먼저 두고, 그 아래에 입력과 빠른 선택 버튼을 배치한다. 집중형은 3.0.4의 외부 제목 구조를 적용한다.
+- 실제 `Container` 인스턴스의 사방 padding32·radius12와 내부 `Border`의 1px 변수를 사용한다.
 
 #### 구조와 컴포넌트 조합
 
 ```text
-InputField Box                       사용자 정의 FRAME / padding32 / V gap24 / Fill W·Hug H
+Padding > Slot                       KBDS Container 내부 / V gap24 / Fill W·Hug H
 ├─ Title                             V / Fill W·Hug H / padding0
 │  └─ Title / Section                실제 인스턴스 / 슬롯 내부 gap8
 └─ InputField Group               V gap24 / Hug W·Hug H
@@ -2432,7 +2429,7 @@ InputField Box                       사용자 정의 FRAME / padding32 / V gap2
 |---|---|
 | 섹션 제목 ↔ 설명 | 8 |
 | Box 내부 제목·설명 묶음 ↔ 입력 그룹 | **24** |
-| InputField Box padding | **32 사방** |
+| Container 내부 Padding | **32 사방** |
 | InputField Group | V gap24 / Hug |
 | 입력 ↔ 버튼 그룹 | **8** / 아래 정렬 |
 | 빠른 선택 버튼 상호 | **4** |
@@ -2440,12 +2437,12 @@ InputField Box                       사용자 정의 FRAME / padding32 / V gap2
 | 가로 입력 행 | 전체500 fixed ×40 |
 | 전체 섹션 | 원본1012×190 / Fill W·Hug H |
 
-- 과거 원본 제목·설명64와 전체190은 이전 서체·gap20에서 관찰한 결과다. 신규 제작에서는 최신 서체와 gap24에 따라 Hug로 다시 계산한다. 박스 테두리를 레이아웃에 포함하되 padding32에 중복 가산하지 않는다.
-- 과거 원본 박스의 fills=[]는 관찰 기록이다. 신규 InputField Box는 3.0.4의 FRAME 구조, radius12·inside outline1 및 최신 배경·테두리 변수 바인딩을 적용한다. 원본 테두리1을 별도 외부 padding으로 중복 추가하지 않는다.
+- 과거 원본 제목·설명64와 전체190은 이전 서체·gap20에서 관찰한 결과다. 신규 제작에서는 최신 서체와 gap24에 따라 Hug로 다시 계산한다. Container의 내부 Border는 콘텐츠 padding32 계산과 분리한다.
+- 과거 원본 프레임의 표면은 관찰 기록이다. 신규 제작은 3.0.4의 `Surface`·`Border` 설정을 따른다.
 - 전체 섹션·Box의 폭과 높이는 과거 실측값으로 고정하지 않는다. Box 안의 개별 입력 행에는 3.0.4의 전체500 기준을 적용한다. 긴 제목·설명은 가용 폭에서 줄바꿈하고 Hug로 증가시킨다. Box 폭이 좁아질 때 컨트롤을 잘라내지 않고 가용 폭·기획에 맞게 입력 행을 재배치한다.
 - 원본 InputField/Item / Input은 entered=true지만 내부 FilledStyle은 entered=false로 placeholder가 보인다. 이 불일치를 고정 템플릿으로 복제하지 않고 실제 입력값 유무에 맞게 상태를 일치시킨다.
 - “타이틀입니다”는 실제 제목으로 교체한다. “가입기간은 가입 후 변경할 수 없어요” 등의 업무 조건은 해당 기획에 있을 때만 사용한다. placeholder는 “가입기간 직접 입력”, 단위는 “개월”이지만 다른 입력 목적에서는 해당 값·단위로 교체한다.
-- P24의 기간 패턴은 Table 셀 안에서 **버튼 위→gap16→입력 아래**다. 본 패턴은 InputField Box 안에서 **입력 왼쪽→gap8→버튼 오른쪽**이다. 입력 목적이 비슷해도 부모 구성·순서·간격을 혼합하지 않는다.
+- P24의 기간 패턴은 Table 셀 안에서 **버튼 위→gap16→입력 아래**다. 본 패턴은 Container의 Slot 안에서 **입력 왼쪽→gap8→버튼 오른쪽**이다. 입력 목적이 비슷해도 부모 구성·순서·간격을 혼합하지 않는다.
 
 #### 재사용 자산
 
