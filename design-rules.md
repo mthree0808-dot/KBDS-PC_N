@@ -186,6 +186,8 @@ Container 1                     H / gap32 (spacing/5xl) / 위쪽 정렬
 - `Title / InputField Box` 안에서 섹션 제목과 박스를 형제로 배치한다. 제목은 박스 바깥 위에 놓고 20px 간격은 래퍼의 `itemSpacing`으로 설정한다. `Title / Contents`에서 제목·안내·선택·약관 등 섹션 사이 간격은 48px이다. `Process`는 본문과 나란히 위쪽 정렬하고 단계별 인스턴스는 P04를 따른다.
 - 선택 카드 구성의 `InputField Box`는 배경 채움 없이 테두리를 적용한다. 내부의 `Card Group`에는 카드 본문을 넣고 16px 간격으로 배치한다. 카드별 선택 상태와 라디오 표시는 KBDS 인스턴스 속성으로 제어한다. 입력 섹션에는 실제 KBDS `InputField`를 사용하고, 항목 구성에 따라 필요한 입력 그룹이나 Grid를 박스 안에 둔다.
 
+- 집중형에서 항목과 값을 확인하는 정보 박스는 P05의 `Title / DataList Groups`와 `Data Block` 구조를 따른다.
+
 #### Grid 구조와 셀 구성
 
 ```text
@@ -823,6 +825,35 @@ Title / Table                       V / gap 20
 | Item / Slot / label·16 | `e84dbc76d9972245c006d6100b3e97c5863ead82` |
 | Item / Slot / data·16 | `b460250c734f0b1fe10b7f82999d981dd438ec9f` |
 | Divider / Horizontal / secondary·1px | `b154a5e09047df6dcbf02775b74e664260c48b01` |
+
+#### 집중형 정보 확인의 Data Block
+
+- 집중형에서 출금 예정 정보처럼 확정된 항목과 값을 확인할 때는 `Title / Contents` 안에 `Title / DataList Groups`를 배치한다. 형제인 본문 섹션과는 48px (`spacing/7xl`) 간격을 둔다.
+
+```text
+Title / DataList Groups         V / Fill W·Hug H / padding0 / gap20 (spacing/2xl)
+├─ Title / Headline             실제 인스턴스 / Fill W·Hug H / 왼쪽 정렬
+└─ Data Block                   V / Fill W·Hug H / padding32 / radius12 / 안쪽 테두리1
+   └─ DataList Group            V / Fill W·Hug H / padding0 / gap16 (spacing/xl)
+      ├─ DataList               split / size14 / hasDivider=true
+      │  └─ Slot-contentWidth   H / Fill W·Hug H / gap12 (spacing/lg)
+      │     ├─ Item / Slot      label / size14 / Hug W / 왼쪽 정렬
+      │     └─ Item / Slot      data / size14 / Fill W / 오른쪽 정렬
+      └─ DataList               split / size14 / hasDivider=false / 마지막 행
+```
+
+- `Title / Headline`은 KBFG Text Bold 20/28이다. 제목은 박스 위에 두고 20px 간격을 바깥 래퍼의 Auto Layout에 설정한다.
+- `Data Block`은 사방 padding32 (`spacing/5xl`), radius12 (`radius/md`), 안쪽 테두리1 (`stroke/md`, `border/neutral/secondary-muted`)을 적용하고 테두리를 레이아웃에 포함한다. 배경 채움과 그림자는 비워 둔다. 박스 폭은 본문을 채우고 높이는 내용을 따라 Hug로 계산한다.
+- KBDS `DataList`는 `layout=split`, `size=14`, `accordion=false`, `expanded=false`를 사용한다. 항목명은 KBFG Text Light 14/20, 일반 값과 단위가 붙은 금액은 KBFG Text Medium 14/20, 계좌번호 같은 숫자 위주 값은 Pretendard Regular 15/20을 적용한다. 항목명과 값, 행 순서는 기획에 맞춘다.
+- 마지막 행을 제외한 행에 기본 구분선 `Divider / Horizontal` secondary 1px을 표시한다. 행 내부의 내용과 구분선 사이는 12px, 구분선과 다음 행 사이는 그룹의 16px 간격을 사용한다. 한 행인 경우에도 구분선을 숨긴다.
+- 검수 시 외부 제목과 박스 사이 20px, 내부 행 간격 16px, 항목명과 값 슬롯 간격 12px, 값 우측 정렬, 마지막 구분선 숨김을 확인한다.
+
+| 재사용 자산 | 컴포넌트 키 |
+|---|---|
+| Title / Headline / align=left | `bf50f457ca5583c356608499f2a479e58248073a` |
+| DataList / split·14·accordion=false·expanded=false | `a3ddafd7fca06ab9933697275978c96dc71a8d72` |
+| Item / Slot / label·14 | `ad37787aee0ed1991f08e3956a33a9e485bfa838` |
+| Item / Slot / data·14 | `aaafef15f29f8c1e78e78d475d21d9f40538d34c` |
 
 #### 기획에 결과 표가 있는 완료 화면
 
