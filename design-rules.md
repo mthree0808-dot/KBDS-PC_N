@@ -28,11 +28,11 @@
 ---
 
 
-### 2.1 복수 TextList / Unordered의 그룹 간격 (2026-11-10 사용자 확정)
+### 2.1 복수 TextList / Unordered의 그룹 간격
 
-- 복수 `TextList / Unordered`는 실제 세로 Auto Layout의 `TextList Group`으로 묶고 **gap: 4px (`spacing/xs`)**를 적용한다.
-- 이 규칙은 안내 박스·약관 안내·테이블 하단 설명 등 복수 TextList 묶음에 공통 적용하며, 참조 화면의 항목 간격이 8 또는 12여도 4를 우선한다.
-- **테이블과 하단 TextList Group 사이 간격 16px (`spacing/xl`)은 유지한다.** 항목 간격 4와 묶음 바깥 간격 16을 혼동하지 않는다. 일반 Text Group이나 다른 컴포넌트 내부 고유 gap에 일괄 적용하지 않는다.
+- 복수 `TextList / Unordered`는 실제 세로 Auto Layout의 `TextList Group`으로 묶는다. **본문 설명 섹션에 독립적으로 배치하는 목록은 항목 간격 8px (`spacing/md`)**을 적용한다.
+- `Infobox` 내부 목록과 약관·테이블에 붙는 보조 안내 목록은 항목 간격 **4px (`spacing/xs`)**을 적용한다. 별도 패턴의 간격 규칙이 있으면 해당 패턴을 따른다.
+- 목록 간격은 `TextList Group`의 `itemSpacing`에 적용한다. 테이블과 하단 목록 묶음 사이의 간격은 16px (`spacing/xl`)이다.
 
 
 ### 2.2 단일 안내 항목의 Text 구성
@@ -280,7 +280,7 @@ Padding > Slot                  Container 내부 / V / Fill W·Hug H / gap24
 ├─ InputField
 ├─ InputField
 └─ InputField
-그룹 명칭 예시:Text GroupTextList Group (기본 gap: 4px / spacing/xs)InputField GroupDataList Group (기본 gap: 12px)Card Group (기본 gap: 12px)Data Block Group (기본 gap: 12px)Text Box Group (기본 gap: 12px)Accordion GroupRadio GroupCheckbox Group12.5 단일 항목의 래퍼입력 폼은 단일 항목이어도 3.0.4에 따라 실제 KBDS Container 인스턴스로 감쌉니다. 그 밖에 단일 항목을 배치 목적으로 감싸는 경우 Group을 붙이지 않고 해당 컴포넌트 명칭을 그대로 사용합니다.PlaintextContainer (실제 KBDS 입력 폼 래퍼)
+그룹 명칭 예시:Text GroupTextList Group (본문 gap 8px / spacing/md, 보조 안내 gap 4px / spacing/xs)InputField GroupDataList Group (기본 gap: 12px)Card Group (기본 gap: 12px)Data Block Group (기본 gap: 12px)Text Box Group (기본 gap: 12px)Accordion GroupRadio GroupCheckbox Group12.5 단일 항목의 래퍼입력 폼은 단일 항목이어도 3.0.4에 따라 실제 KBDS Container 인스턴스로 감쌉니다. 그 밖에 단일 항목을 배치 목적으로 감싸는 경우 Group을 붙이지 않고 해당 컴포넌트 명칭을 그대로 사용합니다.PlaintextContainer (실제 KBDS 입력 폼 래퍼)
 └─ InputField (컴포넌트 인스턴스)
 12.6 서로 다른 두 요소의 결합 ([요소 1] / [요소 2])실제 구성 요소의 대표 명칭을 /로 연결합니다. 세부 유형(Title / Page, Title / Section)은 대표 명칭인 Title로 정리하며, Group이나 Button Area와 같은 역할 명칭은 보존합니다.자식 구성부모 레이어 이름Title / Page + InputFieldTitle / InputFieldTitle / Section + InputField GroupTitle / InputField GroupTitle / Section + List GroupTitle / List GroupTitle / Element + TextTitle / TextInputField Group + Button AreaInputField Group / Button AreaCard Group + Button AreaCard Group / Button AreaText + TextList GroupText / TextList Group12.7 여러 종류의 콘텐츠 결합 ([첫 요소] / Contents)서로 다른 3개 이상의 덩어리 또는 제목과 복합 본문을 묶을 때는 [첫 요소의 대표 명칭] / Contents로 명명합니다.PlaintextTitle / Contents
 ├─ Title / Page
@@ -296,7 +296,7 @@ PlaintextTitle / Contents
 │  └─ Content
 └─ Text
    └─ Content
-복수 TextList:PlaintextTextList Group (gap: 4px / spacing/xs)
+복수 TextList:PlaintextTextList Group (본문 gap 8px / spacing/md, 보조 안내 gap 4px / spacing/xs)
 ├─ TextList / Unordered
 └─ TextList / Unordered
 혼합 본문:PlaintextTitle / Contents
@@ -1589,7 +1589,7 @@ ConsentGroup                         실제 인스턴스
 
 - ConsentFinal은 실제 `variant=muted`, 내부 Container padding 상하4/좌우28, radius12, Item / Consent 1d(행48)를 포함하여 전체 높이56 실측이다.
 - ConsentFinal↔아래 주의 안내 묶음 gap은 **12 (`spacing/lg`)**이다. 하단 안내 래퍼는 padding 사방8, 원본 TextList는 star/size14/depth1이며 현재 두 줄 높이40이다.
-- 복수 TextList를 반복하는 경우 기존 공통 `TextList Group gap4` 규칙을 따른다. 단일 TextList 인스턴스의 고유 내부 구조와 혼동하지 않는다.
+- ConsentFinal 하단의 주의 안내에 여러 항목이 있으면 `TextList Group`의 항목 간격을 4px로 적용한다. 단일 TextList 인스턴스의 고유 내부 구조와 혼동하지 않는다.
 
 | 실제 컴포넌트 | variant | component key |
 |---|---|---|
@@ -2101,7 +2101,7 @@ Item / Infomation                    V gap16 / Fill W·Hug H
 - 제목은 실제 **Title / Group / align=left**, KBFG Text Bold16/24다. 제목↔체크 목록은 **12**이며 Title / Section으로 임의 교체하지 않는다.
 - 목록 전체는 V/gap**8**, 각 행은 H/gap**4**, primary MIN / counter CENTER다. 실제 status-circleCheck16×16 다음에 Fill W·Hug H의 Text 래퍼를 둔다. 일반 안내문은 KBFG Text Light14/20이다.
 - 체크 아이콘은 정보를 강조하는 정적 아이콘이며 CheckBox 동의 컨트롤이 아니다. TextList / Unordered의 bullet 마커로 바꾸거나 동의 체크 상태를 추가하지 않는다.
-- **이 아이콘+Text 행의 세로 gap8은 일반 TextList Group gap4와 별개**다. 원본3행은20×3 +8×2 =76이며 항목 수·줄바꿈에 따라 Hug로 계산한다.
+- 이 아이콘+Text 행의 세로 gap8은 해당 아이콘 목록의 규격이다. 원본3행은20×3 +8×2 =76이며 항목 수·줄바꿈에 따라 Hug로 계산한다.
 - 원본 박스176 = 위32 + [제목24 + gap12 + 목록76] + 아래32다. 전체422 = 위12 + 프로세스190 + gap32 + 박스176 + 아래12이며, 프로세스190 = 위32 + 항목126 + 아래32다. 이 전체 높이를 고정하지 않는다.
 - 준비물 문구와 개수는 실제 기획을 따른다. 예시에 남은 다른 업무 안내 문구를 가입 준비물의 기본 내용으로 복사하지 않는다.
 
@@ -2176,7 +2176,7 @@ Card Group                            2열 Grid / 열 간격24 / Fill W·Hug H
 - 원본의 부모 gap32와 하단 묶음 top padding32는 **각기 다른 속성**으로 함께 존재한다. 따라서 링크 제목의 끝과 준비물 제목 사이 실제 빈 간격은64다. 동일해 보인다는 이유로 둘 중 하나를 제거하지 않는다.
 - 링크는 실제 TextButton primary/large, 라벨 KBFG Text Bold22/31, suffix=우측 line-chevron-right24, prefix=false, underline=false다. 라벨↔아이콘 gap2를 유지한다. 카드 전체 클릭 여부는 별도 기획을 따르며 내부 링크 존재만으로 전체 클릭 동작을 만들지 않는다.
 - 준비물 제목은 Title / Group, KBFG Text Bold16/24다. 체크 본문은 KBFG Text Light14/20이며 일반 Text를 실제 status-circleCheck16 인스턴스와 H/gap4로 조합한다.
-- 원본 체크 행은 TextList / Unordered라는 FRAME 이름을 쓰지만 실제 TextList 인스턴스가 아니다. 신규 제작은 P21의 status-circleCheck / Text, status-circleCheck / Contents 등 역할별 구조를 따른다. **이 아이콘 목록 gap8에 일반 TextList Group gap4를 덮어쓰지 않는다.**
+- 원본 체크 행은 TextList / Unordered라는 FRAME 이름을 쓰지만 실제 TextList 인스턴스가 아니다. 신규 제작은 P21의 status-circleCheck / Text, status-circleCheck / Contents 등 역할별 구조를 따른다. 이 아이콘 목록은 P21의 간격 규칙을 따른다.
 - 하단 주의문은 실제 TextList / Unordered의 star/size12/depth1, KBFG Text Light12/17을 사용한다. 일반 bullet14나 체크 아이콘으로 바꾸지 않는다. 원본 높이17 고정은 줄바꿈 시 잘릴 수 있으므로 새 문구의 높이는 Hug로 계산한다.
 - 원본 업무 아이콘에 있는 dummy 표기와 다른 업무의 준비물 문구는 템플릿 내용이다. 실제 기획에 맞는 검증된 아이콘·문구로 교체하고 dummy 텍스트를 완성 화면에 남기지 않는다.
 - 원본 상단99 = 아이콘56 + gap12 + 링크31, 하단194 = top32 + 제목24 + gap12 + [목록76 +12 +선1 +12 +주의17] + bottom8이다. 내부325 = 상단99 + gap32 + 하단194, 카드391 = 내부325 + padding64 + 포함 테두리2다. 이 높이는 내용에 따라 재계산한다.
@@ -2252,7 +2252,7 @@ Question Group                       V gap12 / Fill W·Hug H / padding0
 - ConsentFinal 내부 Container는 상하 padding4·좌우0, Item / Consent 1d는 상하12·좌우0, Prefix24 + gap8 + Label Fill이다. 라벨은 KBFG Text Bold16/24이며 한 줄 현재56높이, 두 줄80높이 등 콘텐츠에 따라 Hug로 늘어난다.
 - 복수 동의는 ConsentFinal Group(V/gap**0**) 안에 실제 ConsentFinal들을 반복한다. 각 컴포넌트 자체 padding으로 간격을 확보하므로 임의 gap12/20을 추가하지 않는다.
 - 동의 아래 상세 설명이 필요하면 같은 항목의 세로 묶음 안에 TextList 래퍼를 두고 **왼쪽 padding32**로 동의 라벨 시작선(체크24 + gap8)에 맞춘다. ConsentFinal↔바로 아래 설명 래퍼의 gap은0이다.
-- 상세 설명은 실제 TextList / Unordered의 **dash/size14/depth1**, KBFG Text Light14/20을 사용한다. 복수 dash는 TextList Group으로 묶고 공통 gap**4**를 적용한다. 원본 복수 설명 gap8보다 사용자 공통값4를 우선한다.
+- 상세 설명은 실제 TextList / Unordered의 **dash/size14/depth1**, KBFG Text Light14/20을 사용한다. 동의 항목에 붙는 복수 dash는 `TextList Group`으로 묶고 항목 간격 4px을 적용한다.
 - 원본 동의 카드 일부 padding 위32·우32·아래20·좌32, 다른 카드는 사방32로 관찰됐다. 신규 Card 제작은 사용자 확정 사방32를 적용하므로 원본194/214/246/330 높이를 고정하지 않는다.
 - 체크 상태, 필수·선택 여부, 동의가 진행에 미치는 영향은 기획을 따른다. 예시의 법률·한도·상품 조건·문구를 다른 업무의 기본값으로 재사용하지 않는다.
 
@@ -2558,7 +2558,7 @@ Item / Content                        실제 인스턴스 / Fill W
 │  │     └─ TextList Group              bullet14 / V gap4
 │  ├─ 설명 섹션                        V gap20
 │  │  ├─ Title / Headline
-│  │  └─ TextList Group                 bullet14 / V gap4
+│  │  └─ TextList Group                 bullet14 / V gap8
 │  └─ 설명 섹션                        V gap20
 │     ├─ Title / Headline
 │     └─ Text Group                     V gap16
@@ -2573,7 +2573,7 @@ Item / Content                        실제 인스턴스 / Fill W
 
 - 화면 제목과 독립 섹션, 설명 영역과 확인 영역은 gap**48**, 섹션 제목↔본문은**20**이다.
 - Solid 안내↔그 아래 목록은**16**, 세부 설명 주제 묶음끼리는**16**, 소주제 제목↔일반 설명은**8**, Title / Group 묶음↔그 아래 dash는**12**다. 서로 다른 부모의 간격을 하나로 평탄화하지 않는다.
-- 원본 복수 bullet의 부모 gap8은 관찰값이다. 신규 제작은 공통 TextList Group gap**4**를 우선한다. 한 항목 자체의 두 줄 본문 높이40을 별도 항목 간격으로 해석하지 않는다.
+- 본문 독립 목록은 항목 간격 8px (`spacing/md`), Infobox에 붙는 보조 안내 목록은 4px (`spacing/xs`)을 적용한다. 한 항목의 줄바꿈은 해당 항목 높이로 계산한다.
 - Infobox / Solid는 medium/info, padding 상하12·좌우16, radius12다. 제목·목록 전체를 동일한 회색 박스로 감싸지 않고 강조 안내만 해당 Infobox로 표현한다.
 - 문구 강조 색상은 의미에 맞는 원본 토큰을 유지한다. 모든 수치·법률명에 임의로 링크 동작을 추가하지 않는다.
 - 제목 “타이틀입니다” 등은 실제 기획 제목으로 교체한다. 법률·상품 조건·권리 설명은 예시 문구를 새로운 업무 기본값으로 복사하지 않는다.
